@@ -1,4 +1,4 @@
 {
-  "_doc": "Where scripts/blog/notify-slack.mjs posts the weekly run (Ice Mount'n Slack workspace, bot 'admin' — token in Doppler kanji-vault/prd SLACK_BOT_TOKEN_ADMIN__ICE_MOUNTN, scopes chat:write + chat:write.public + channels:read). A channel name is resolved to its ID at post time; a channel ID (C…) is used as-is. Chosen by Malik 2026-12-30: a public #blog channel.",
-  "slack_channel": "blog"
+  "_doc": "Where scripts/blog/notify-slack.mjs posts the weekly run (Ice Mount'n Slack workspace, bot 'admin' — token in Doppler kanji-vault/prd SLACK_BOT_TOKEN_ADMIN__ICE_MOUNTN, scopes chat:write + chat:write.public + channels:read). A channel ID (C…) is used as-is; a name is resolved at post time. #blog = C0D1CCYAUSY (public, created 2026-12-30; Admin bot invited). Registry: .claude/skills/slack/SKILL.md.",
+  "slack_channel": "C0D1CCYAUSY"
 }
