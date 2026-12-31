@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Customer PII — never commit (this repo is PUBLIC)
+*.xlsx
+*.xls
+*.csv
+!docs/03-backlog.csv
+docs/thumbtack_contacts_combined*
+**/meta-audience*.csv
+**/contacts*.csv
+**/manual-review*.csv
