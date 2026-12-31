@@ -104,8 +104,8 @@ export default function CableConcealmentClient() {
             </h1>
             <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
               Completely hide TV cables inside your wall for a clean, professional
-              look. Includes new outlet behind the TV, with code‑compliant electrical
-              work done by licensed electricians we contract with.
+              look. If your setup needs a new outlet or wiring, we refer you to a licensed,
+              insured electrician, and you hire them directly.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6">
@@ -157,7 +157,7 @@ export default function CableConcealmentClient() {
             <div className="prose prose-lg mx-auto text-gray-700">
               <p className="mb-6">
                 Ice Mount'n specializes in professional in-wall cable concealment services throughout Los Angeles County. 
-                We contract licensed electricians for the electrical work, and our installers know the challenges of different wall 
+                Our installers understand the unique challenges of working with different wall 
                 types, from modern drywall construction to historic plaster walls found in older LA homes.
               </p>
               <p className="mb-6">
@@ -219,8 +219,8 @@ export default function CableConcealmentClient() {
                 Professional Electrical Work
               </h3>
               <p className="text-gray-600">
-                Electrical work is done to local code by licensed electricians we contract with. New outlets
-                installed behind TVs with proper GFCI protection where required.
+                When a job needs new wiring or an outlet, we refer you to a licensed, insured electrician.
+                You hire them directly, and they pull any permit the work needs.
               </p>
             </div>
           </div>
@@ -296,7 +296,7 @@ export default function CableConcealmentClient() {
                     Is in‑wall cable routing safe and code‑compliant?
                   </h3>
                   <p className="text-gray-600">
-                    Yes. All electrical work is performed to local code by qualified technicians.
+                    Yes. Any electrical work is done by a licensed, insured electrician we refer you to and you hire directly.
                     We use proper in‑wall rated materials, and GFCI is installed where required.
                   </p>
                 </CardContent>
@@ -476,8 +476,8 @@ export default function CableConcealmentClient() {
                   How do you ensure code compliance for electrical work?
                 </AccordionTrigger>
                 <AccordionContent className="text-gray-600 pb-4 text-sm">
-                  Licensed electricians we contract with do the electrical work, following local building codes with proper
-                  GFCI protection and in-wall rated materials. We obtain permits when required and ensure your installation meets safety standards.
+                  We refer you to a licensed, insured electrician for any electrical work, and you hire them directly. The electrician
+                  is responsible for doing the work to code and pulls permits when needed.
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
