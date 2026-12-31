@@ -10,8 +10,8 @@ tags:
 services:
   - standard-tv-mount
 cities: []
-image: "/images/gallery/tv-wall-installation-los-angeles-06.webp"
-imageAlt: "Wall-mounted TV in an empty room with dark wood floors, beside a glass door with white blinds"
+image: "/images/blog/wall-mounted-tv-living-room.webp"
+imageAlt: "Wall-mounted TV in a bright living room, above a low cabinet with two wooden speakers and beside a tall window"
 faq:
   - question: "Should I secure my TV for earthquakes in Los Angeles?"
     answer: "Yes, that is the local advice. LA County says to secure televisions and other items that hang on walls. The City of Los Angeles Emergency Management Department's 2022 ShakeOut newsletter says to ensure your TV is properly mounted and secured into the wall. No mount is a promise about what happens in an earthquake."

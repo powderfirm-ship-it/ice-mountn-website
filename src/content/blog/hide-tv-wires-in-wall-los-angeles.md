@@ -11,8 +11,8 @@ services:
   - cable-concealment
   - standard-tv-mount
 cities: []
-image: "/images/gallery/tv-mounting-los-angeles-21.webp"
-imageAlt: "Wall-mounted TV in a bedroom with its black power cord hanging down the white wall to the baseboard"
+image: "/images/blog/wall-mounted-tv-no-visible-wires.webp"
+imageAlt: "Large TV mounted on a white wall with no visible wires, above a wooden bench with a soundbar and two clay jugs"
 faq:
   - question: "Can I run my TV's power cord inside the wall?"
     answer: "Plan on keeping it out of the wall. Trade magazine EC&M, summarizing National Electrical Code section 400.12 (2017 edition), says power-supply cords and extension cords may not be concealed by walls, floors or ceilings. SANUS's manual for its BSA-IWP701 kit also says not to install that kit's power supply cord within the wall cavity."
