@@ -267,7 +267,7 @@ export default function DiscountsPageClient() {
                     <ul className="space-y-1">
                       <li>• Professional installation included</li>
                       <li>• Same quality standards apply</li>
-                      <li>• Licensed and insured technicians</li>
+                      <li>• Insured technicians</li>
                       <li>• 100% satisfaction guarantee</li>
                     </ul>
                   </div>

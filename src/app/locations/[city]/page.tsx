@@ -79,7 +79,7 @@ export default async function CityPage({ params }: CityPageProps) {
   const services = Object.keys(SERVICES) as ServiceSlug[];
 
   const trustFeatures = [
-    `Licensed & insured technicians in ${cityName}`,
+    `Insured technicians in ${cityName}`,
     `Same-day service available throughout ${cityName}`,
     `100% renter-friendly mounting for ${cityName} properties`,
     `${averageRating}/5 star customer rating from ${cityName} residents`
@@ -154,7 +154,7 @@ export default async function CityPage({ params }: CityPageProps) {
       "https://www.instagram.com/icemountn"
     ],
     serviceType: "TV mounting services",
-    description: `Professional TV mounting services in ${cityName} with licensed technicians, same-day service, and renter-friendly installations. Serving ${cityName} neighborhoods with expertise in local building codes and property requirements.`,
+    description: `Professional TV mounting services in ${cityName} with insured technicians, same-day service, and renter-friendly installations. Serving ${cityName} neighborhoods with expertise in local building codes and property requirements.`,
     address: {
       "@type": "PostalAddress",
       "addressLocality": cityName,
@@ -169,7 +169,7 @@ export default async function CityPage({ params }: CityPageProps) {
     name: `TV Mounting in ${cityName}`,
     provider: { "@type": "LocalBusiness", name: "Ice Mount'n" },
     areaServed: cityName,
-    description: `Professional TV mounting services in ${cityName} with same-day availability, licensed technicians, and renter-friendly installations. Expert service for apartments, condos, and homes throughout ${cityName}.`,
+    description: `Professional TV mounting services in ${cityName} with same-day availability, insured technicians, and renter-friendly installations. Expert service for apartments, condos, and homes throughout ${cityName}.`,
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "TV Mounting Services",

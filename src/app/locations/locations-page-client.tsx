@@ -51,7 +51,7 @@ export default function LocationsPageClient() {
             </div>
 
             <p className="text-gray-600">
-              Same-day service available • Licensed & insured • 100% renter-friendly
+              Same-day service available • Insured • 100% renter-friendly
             </p>
           </div>
         </div>
@@ -67,7 +67,7 @@ export default function LocationsPageClient() {
             <div className="prose prose-lg mx-auto text-gray-700">
               <p className="mb-6">
                 Ice Mount'n provides comprehensive TV mounting services across all neighborhoods in Los Angeles County. 
-                Our licensed technicians specialize in damage-free installations that preserve your walls and security deposits, 
+                Our insured technicians specialize in damage-free installations that preserve your walls and security deposits, 
                 making us the preferred choice for renters and homeowners alike.
               </p>
               <p className="mb-6">
@@ -209,7 +209,7 @@ export default function LocationsPageClient() {
             
             <div className="mt-8 text-center">
               <p className="text-gray-600 max-w-3xl mx-auto">
-                Choose Ice Mount'n for licensed, renter-friendly TV mounting throughout Los Angeles County. 
+                Choose Ice Mount'n for insured, renter-friendly TV mounting throughout Los Angeles County. 
                 We protect your walls and security deposit with clean, damage-free methods, tidy cable management, 
                 and precise alignment. Same-day service is available throughout Los Angeles County.
               </p>

@@ -37,8 +37,8 @@ export default function ServicesPageClient() {
     {
       title: "In-Wall Cable Concealment",
       price: "From $199",
-      description: "Complete cable hiding inside walls with new outlet installation for a completely wire-free look.",
-      features: ["In-wall fishing", "Outlet installation", "Power & data lines", "Code compliant"],
+      description: "HDMI, audio, and data cables hidden inside the wall for a clean look. New outlets are handled by an electrician you hire directly.",
+      features: ["In-wall fishing", "HDMI & data lines", "Wall plates", "Clean finish"],
       href: "/services/cable-concealment",
       timeEstimate: "2-4 hours",
       icon: "🔌"
@@ -66,7 +66,7 @@ export default function ServicesPageClient() {
 
   const whyChooseUs = [
     "Same-day service available throughout LA",
-    "Licensed and insured professional technicians",
+    "Insured professional technicians",
     "100% satisfaction guarantee on all work",
     "Premium mounting hardware included",
     "Free consultation and assessment",
@@ -121,7 +121,7 @@ export default function ServicesPageClient() {
               </div>
               <div className="flex items-center">
                 <Shield className="h-4 w-4 mr-1" />
-                Licensed & insured
+                Insured
               </div>
               <div className="flex items-center">
                 <Star className="h-4 w-4 mr-1 fill-yellow-400 text-yellow-400" />

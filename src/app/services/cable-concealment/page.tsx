@@ -8,7 +8,7 @@ import CableConcealmentClient from "./client";
 export const metadata: Metadata = {
   title: buildTitle("Cable Concealment"),
   description: buildDescription(
-    "Hide TV cables in-wall with new outlet behind TV. Code-compliant work and professional finish."
+    "Hide HDMI, audio, and data cables in the wall with a clean, professional finish."
   ),
   alternates: {
     canonical: canonical("/services/cable-concealment"),
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: buildTitle("Cable Concealment"),
     description:
-      "Hide TV cables in-wall with new outlet behind TV. Code-compliant work and professional finish.",
+      "Hide HDMI, audio, and data cables in the wall with a clean, professional finish.",
     url: canonical("/services/cable-concealment"),
     type: "article",
   },
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: buildTitle("Cable Concealment"),
     description:
-      "Code-compliant in-wall cable routing with new outlet behind TV and professional finish.",
+      "In-wall HDMI, audio, and data cable routing with a professional finish.",
   },
 };
 
@@ -46,7 +46,7 @@ export default function Page() {
         data={serviceJSONLD({
           url: canonical("/services/cable-concealment"),
           name: "Cable Concealment",
-          description: "Professional in-wall cable concealment with new outlet installation behind TV for a completely wire-free look.",
+          description: "Professional in-wall concealment of HDMI, audio, and data cables for a clean look.",
           areaName: "Los Angeles",
           providerUrl: canonical("/")
         })}

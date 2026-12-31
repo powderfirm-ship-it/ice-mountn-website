@@ -27,7 +27,7 @@ const faqs = [
   },
   {
     question: "Do you hide cables and wires during installation?",
-    answer: "Yes, we offer complete cable concealment services. This includes in-wall fishing for power and HDMI cables, installing new outlets behind your TV, and ensuring a completely clean, wire-free appearance."
+    answer: "Yes. We route HDMI, audio, and data cables inside the wall and finish the openings cleanly. If you need a new outlet behind your TV, we refer you to a licensed, insured electrician, and you hire them directly."
   },
   {
     question: "What areas of Los Angeles do you serve?",
@@ -39,7 +39,7 @@ const faqs = [
   },
   {
     question: "Is your work guaranteed?",
-    answer: "Yes! All our TV mounting installations come with a 100% satisfaction guarantee and warranty on workmanship. We're licensed, insured, and stand behind every installation we complete."
+    answer: "Yes! All our TV mounting installations come with a 100% satisfaction guarantee and warranty on workmanship. We're insured and stand behind every installation we complete."
   }
 ];
 

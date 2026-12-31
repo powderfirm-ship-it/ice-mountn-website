@@ -21,7 +21,7 @@ const services = [
     icon: Cable,
     title: "In-Wall Cable Concealment",
     description: "Hide every wire for a clean look. Professional in-wall cable routing and concealment services.",
-    features: ["In-wall fishing", "Outlet installation", "Power & data lines", "Code compliant"]
+    features: ["In-wall fishing", "HDMI & data lines", "Wall plates", "Clean finish"]
   },
   {
     icon: Speaker,

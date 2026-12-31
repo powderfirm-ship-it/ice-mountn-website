@@ -24,7 +24,7 @@ export default function CableConcealmentClient() {
     {
       title: "Basic Concealment",
       price: "$199",
-      description: "Hide TV power + HDMI cables in wall.",
+      description: "Hide HDMI cables in the wall.",
       features: [
         "Est. time: 2–3 hours",
         "Clean wall opening + wall plate",
@@ -35,11 +35,11 @@ export default function CableConcealmentClient() {
       title: "Complete Concealment",
       price: "$299",
       description:
-        "New recessed outlet behind TV + HDMI, power, and audio in‑wall.",
+        "HDMI, audio, and data cables in the wall.",
       features: [
         "Est. time: 3–4 hours",
-        "Code‑compliant electrical work",
-        "GFCI where required",
+        "Clean wall opening + wall plate",
+        "Professional wall finishing",
       ],
       popular: true,
     },
@@ -50,7 +50,7 @@ export default function CableConcealmentClient() {
         "Multi‑device routing (soundbar, console, boxes) with clean finishing.",
       features: [
         "Est. time: 4–5 hours",
-        "Outlet + cable management box",
+        "Cable management box",
         "Paint‑ready finish",
       ],
     },
@@ -64,14 +64,14 @@ export default function CableConcealmentClient() {
     },
     {
       step: 2,
-      title: "Outlet Install",
-      description: "New recessed outlet behind TV (to local electrical code).",
+      title: "Power Plan",
+      description: "Check how the TV gets power. If you need a new outlet, we refer you to a licensed, insured electrician you hire directly.",
     },
     {
       step: 3,
       title: "Cable Fishing + Management",
       description:
-        "Route HDMI/power/audio through wall with tidy management to equipment area.",
+        "Route HDMI, audio, and data cables through the wall with tidy management to equipment area.",
     },
     {
       step: 4,
@@ -83,11 +83,11 @@ export default function CableConcealmentClient() {
 
   const benefits = [
     "Complete wire‑free appearance",
-    "Code‑compliant electrical work",
+    "In‑wall rated materials",
     "Professional wall finishing",
     "Preserves wall aesthetics",
-    "New electrical outlet behind TV",
-    "Works with HDMI, power, and audio",
+    "Planned around how your TV gets power",
+    "Works with HDMI, audio, and data cables",
   ];
 
   return (
@@ -103,7 +103,7 @@ export default function CableConcealmentClient() {
               In‑Wall Cable Concealment
             </h1>
             <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-              Completely hide TV cables inside your wall for a clean, professional
+              Hide HDMI, audio, and data cables inside your wall for a clean, professional
               look. If your setup needs a new outlet or wiring, we refer you to a licensed,
               insured electrician, and you hire them directly.
             </p>
@@ -132,7 +132,7 @@ export default function CableConcealmentClient() {
             <div className="flex items-center justify-center space-x-6 text-sm text-gray-600">
               <div className="flex items-center">
                 <Shield className="h-4 w-4 mr-1" />
-                Licensed & insured
+                Insured
               </div>
               <div className="flex items-center">
                 <Star className="h-4 w-4 mr-1 fill-yellow-400 text-yellow-400" />
@@ -161,9 +161,9 @@ export default function CableConcealmentClient() {
                 types, from modern drywall construction to historic plaster walls found in older LA homes.
               </p>
               <p className="mb-6">
-                We provide comprehensive solutions that go beyond simple cable hiding. Each installation includes proper 
-                electrical work, including new outlet installation behind your TV where needed, GFCI protection where 
-                required by code, and professional wall finishing that preserves your home's aesthetic appeal.
+                We provide comprehensive solutions that go beyond simple cable hiding. Each installation includes in-wall 
+                routing for your HDMI, audio, and data cables, and professional wall finishing that preserves your home's 
+                aesthetic appeal. New outlets and wiring are done separately by an electrician you hire directly.
               </p>
               <p className="mb-6">
                 Our service areas include Santa Monica, Beverly Hills, West Hollywood, Downtown LA, Culver City, 
@@ -216,11 +216,12 @@ export default function CableConcealmentClient() {
 
             <div className="bg-gray-50 rounded-lg p-6 text-center">
               <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                Professional Electrical Work
+                Power and New Outlets
               </h3>
               <p className="text-gray-600">
-                When a job needs new wiring or an outlet, we refer you to a licensed, insured electrician.
-                You hire them directly, and they pull any permit the work needs.
+                Our prices don't include electrical work. When a job needs new wiring or an outlet, we refer you to a
+                licensed, insured electrician. You hire them directly, they quote that work separately, and they pull
+                permits when needed.
               </p>
             </div>
           </div>
@@ -297,7 +298,7 @@ export default function CableConcealmentClient() {
                   </h3>
                   <p className="text-gray-600">
                     Yes. Any electrical work is done by a licensed, insured electrician we refer you to and you hire directly.
-                    We use proper in‑wall rated materials, and GFCI is installed where required.
+                    We use in‑wall rated materials for the cables we route.
                   </p>
                 </CardContent>
               </Card>
@@ -309,7 +310,7 @@ export default function CableConcealmentClient() {
                   </h3>
                   <p className="text-gray-600">
                     Installation typically takes 2–5 hours depending on complexity. Basic
-                    concealment takes 2–3 hours, while complete installs with new outlets take 3–5 hours.
+                    concealment takes 2–3 hours, while larger installs take 3–5 hours. A new outlet is separate work, scheduled with the electrician you hire.
                   </p>
                 </CardContent>
               </Card>
@@ -333,7 +334,6 @@ export default function CableConcealmentClient() {
                   </h3>
                   <p className="text-gray-600">
                     We install access points and use proper cable management techniques to allow for future modifications.
-                    Additional outlets can be added if needed for easy access.
                   </p>
                 </CardContent>
               </Card>
@@ -489,8 +489,8 @@ export default function CableConcealmentClient() {
       <SeoTextBlock
         title="About Our Cable Concealment Service in Los Angeles"
         paragraphs={[
-          "When you choose Ice Mount'n for in-wall cable concealment services in Los Angeles, you're selecting a team that understands the unique challenges of electrical and cable installations. Our technicians are familiar with local building codes, wall types, and electrical requirements across all Los Angeles County areas, ensuring your installation meets all safety standards while creating a completely wire-free appearance.",
-          "Our cable concealment service covers all residential properties throughout Los Angeles, from historic homes in Pasadena to modern apartments in Santa Monica. We handle everything from basic cable hiding to complete in-wall routing with new electrical outlets, ensuring your installation is code-compliant with professional finishing touches.",
+          "When you choose Ice Mount'n for in-wall cable concealment services in Los Angeles, you're selecting a team that understands the unique challenges of cable installations. Our technicians are familiar with local building codes and wall types across all Los Angeles County areas, so your cables are routed safely and finished cleanly.",
+          "Our cable concealment service covers all residential properties throughout Los Angeles, from historic homes in Pasadena to modern apartments in Santa Monica. We handle everything from basic cable hiding to in-wall routing for several devices, with professional finishing touches. If you need a new outlet, we refer you to a licensed, insured electrician you hire directly.",
           "The installation process typically takes 2-4 hours depending on your setup complexity and wall structure. We arrive on time, work efficiently, and leave your space cleaner than we found it. Our same-day service availability means you can enjoy your clean, wire-free setup without waiting weeks for an appointment, regardless of your location in the Greater Los Angeles area."
         ]}
       />
@@ -503,7 +503,7 @@ export default function CableConcealmentClient() {
               Ready for a Completely Clean Look?
             </h2>
             <p className="text-lg text-green-100 mb-8">
-              Professional in‑wall cable concealment with code‑compliant electrical work.
+              Professional in‑wall concealment for your HDMI, audio, and data cables.
               Book your installation today.
             </p>
 
