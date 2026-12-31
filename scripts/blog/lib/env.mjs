@@ -4,6 +4,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { execFileSync } from 'node:child_process'
 
 // fileURLToPath, not URL.pathname: the checkout path can contain spaces ("Ice Mount'n").
 export const REPO_ROOT = path.resolve(fileURLToPath(new URL('../../..', import.meta.url)))
@@ -30,5 +31,32 @@ export function requireEnv(...keys) {
   if (missing.length) {
     console.error(`Missing env: ${missing.join(', ')} — add to .env.local`)
     process.exit(2)
+  }
+}
+
+// Secrets the pipeline reads from Doppler (source of truth) when they are not
+// already in the environment or .env.local. Read at run time so a rotation in
+// Doppler needs no file edits; values are never printed or written to disk.
+const DOPPLER_SECRETS = {
+  BLOG_SLACK_BOT_TOKEN: { project: 'kanji-vault', config: 'prd', name: 'SLACK_BOT_TOKEN_ADMIN__ICE_MOUNTN' },
+  CLARITY_API_TOKEN: { project: 'kanji-vault', config: 'prd', name: 'CLARITY_API_TOKEN__ICE_MOUNTN' },
+}
+
+/** Env var → .env.local → Doppler CLI. Returns undefined when none has it. */
+export function secret(key) {
+  loadEnv()
+  if (process.env[key]) return process.env[key]
+  const ref = DOPPLER_SECRETS[key]
+  if (!ref) return undefined
+  try {
+    const val = execFileSync('doppler', ['secrets', 'get', ref.name, '-p', ref.project, '-c', ref.config, '--plain'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      timeout: 20_000,
+    }).trim()
+    if (val) process.env[key] = val
+    return val || undefined
+  } catch {
+    return undefined
   }
 }
