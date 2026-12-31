@@ -18,7 +18,8 @@ import { SERVICES, type ServiceSlug } from '@/data/services'
 //
 // Review on preview deployments: on a Vercel *preview* (the weekly editorial
 // PR), future-dated posts render normally so Malik can read them exactly as
-// they will publish before he merges. Production never shows them early.
+// they will publish. Production never shows them early, except on the signed
+// /blog-review/[slug] page where he approves them.
 
 const BLOG_DIR = path.join(process.cwd(), 'src/content/blog')
 
@@ -66,10 +67,9 @@ function validServices(v: unknown): ServiceSlug[] {
   return Array.isArray(v) ? v.filter((s): s is ServiceSlug => typeof s === 'string' && s in SERVICES) : []
 }
 
-function readPost(slug: string): BlogPost | null {
-  const filePath = path.join(BLOG_DIR, `${slug}.md`)
-  if (!fs.existsSync(filePath)) return null
-  const { data, content } = matter(fs.readFileSync(filePath, 'utf-8'))
+/** Post markdown → BlogPost. Also used by /blog-review, which reads an unmerged post from GitHub. */
+export function parsePost(slug: string, markdown: string): BlogPost {
+  const { data, content } = matter(markdown)
   return {
     slug,
     title: data.title ?? '',
@@ -86,6 +86,12 @@ function readPost(slug: string): BlogPost | null {
     content,
     faq: Array.isArray(data.faq) ? data.faq : undefined,
   }
+}
+
+function readPost(slug: string): BlogPost | null {
+  const filePath = path.join(BLOG_DIR, `${slug}.md`)
+  if (!fs.existsSync(filePath)) return null
+  return parsePost(slug, fs.readFileSync(filePath, 'utf-8'))
 }
 
 function toMeta(p: BlogPost): BlogPostMeta {

@@ -2,7 +2,7 @@
 module.exports = {
   siteUrl: process.env.SITE_BASE_URL || 'https://www.icemountn.com',
   generateRobotsTxt: true,
-  exclude: ['/api/*'],
+  exclude: ['/api/*', '/blog-review/*'],
   transform: async (config, url) => {
     // Force https + www just in case
     const normalized = url
