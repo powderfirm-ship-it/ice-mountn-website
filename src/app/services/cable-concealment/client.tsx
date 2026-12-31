@@ -50,7 +50,7 @@ export default function CableConcealmentClient() {
         "Multi‑device routing (soundbar, console, boxes) with clean finishing.",
       features: [
         "Est. time: 4–5 hours",
-        "Cable management box",
+        "Clean wall opening + wall plate",
         "Paint‑ready finish",
       ],
     },
@@ -182,7 +182,7 @@ export default function CableConcealmentClient() {
             <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">
               Cable Concealment Options
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
               {pricingOptions.map((opt, i) => (
                 <Card
                   key={opt.title}
@@ -213,6 +213,10 @@ export default function CableConcealmentClient() {
                 </Card>
               ))}
             </div>
+
+            <p className="text-center text-gray-700 mb-8">
+              <span className="font-semibold">Add a cable management box:</span> additional $99.
+            </p>
 
             <div className="bg-gray-50 rounded-lg p-6 text-center">
               <h3 className="text-lg font-semibold text-gray-900 mb-2">
