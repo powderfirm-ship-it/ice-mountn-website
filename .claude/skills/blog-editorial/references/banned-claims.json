@@ -1,0 +1,56 @@
+{
+  "_doc": "Machine-readable banned-claim patterns consumed by scripts/blog/verify-draft.mjs. Every entry mirrors a row in facts-and-citations.md — edit both. `pattern` is a case-insensitive JS regex tested against the post body, FAQ, title and description. A hit is a hard FAIL. `allow_if_attested: \"<topic>\"` lifts the ban only when the post's ledger carries an attested:// row with that topic and a real YYYY-MM-DD `attested` date (Malik confirmed it in a session).",
+  "patterns": [
+    {
+      "pattern": "(\\bwe(.re| are)\\b|\\bour (crew|team|techs?|technicians|installers|pros)\\b|Ice Mount.n (is|are|has|uses))[^.]{0,40}\\blicen[cs]ed\\b|\\blicen[cs]ed (and|&) insured|\\blicen[cs]ed (techs?|technicians|installers|crew|pros)\\b",
+      "reason": "Ice Mount'n's licence status is a first-party claim. Until Malik confirms it (attested-facts.json, topic license), a post may not describe our crew as licensed. General statements about licensing (the CSLB $1,000 rule, 'hire a licensed contractor when…') are fine.",
+      "allow_if_attested": "license"
+    },
+    {
+      "pattern": "(\\bwe(.re| are)\\b|\\bour (crew|team|techs?|technicians|installers|pros)\\b|Ice Mount.n (is|are|has|uses))[^.]{0,40}\\binsured\\b|\\binsured (techs?|technicians|installers|crew|pros)\\b|\\bfully insured\\b",
+      "reason": "Insurance coverage is a first-party claim — needs an attested:// row (topic: insurance).",
+      "allow_if_attested": "insurance"
+    },
+    {
+      "pattern": "(\\bwe(.re| are)\\b|\\bour (crew|team|techs?|technicians|installers|pros)\\b|Ice Mount.n (is|are|has|uses))[^.]{0,40}licen[cs]ed electricians?|\\blicen[cs]ed electricians? (on staff|on our team)",
+      "reason": "Electrical work claims need a C-10 licence attested by Malik (topic: electrical).",
+      "allow_if_attested": "electrical"
+    },
+    {
+      "pattern": "earthquake[- ]?(proof|safe guaranteed)|quake[- ]?proof|seismic(ally)?[- ](certified|rated|approved)",
+      "reason": "No wall mount is 'earthquake-proof' and we have no seismic certification to cite. Say what the sources say: secure the TV (LA County, Earthquake Country Alliance)."
+    },
+    {
+      "pattern": "(100\\s?%|completely|totally|guaranteed)[^.]{0,20}damage[- ]free|no holes?\\b[^.]{0,40}(wall mount|mounting|mounted)",
+      "reason": "Wall mounting puts screw holes in the wall. 'Damage-free' as an absolute is false; describe the actual method instead."
+    },
+    {
+      "pattern": "(won.t|will not|never|can.t|cannot)[^.]{0,30}(lose|affect|touch|cost you)[^.]{0,20}(your )?(security )?deposit",
+      "reason": "Deposit outcomes depend on the lease and the landlord. The DRE guide says a large number of holes needing patching and repainting 'could justify withholding the cost of repainting'. Never promise a deposit outcome."
+    },
+    {
+      "pattern": "landlords? (can.t|cannot|can not|are not allowed to|aren.t allowed to) (charge|deduct|keep)",
+      "reason": "Civil Code 1950.5 lets a landlord deduct for damage beyond ordinary wear and tear. Absolute statements overstate the law. Quote the statute or the DRE guide instead."
+    },
+    {
+      "pattern": "(no|never (need|require)s? a|don.t need a) permits? (is |are )?(ever )?(needed|required)?[^.]{0,30}(tv|mount)",
+      "reason": "Whether a permit is needed depends on the work (e.g. new electrical). The CSLB bulletin ties the minor-work exemption to work that does NOT require a permit. Never state a blanket 'no permit needed'."
+    },
+    {
+      "pattern": "(safe|fine|ok(ay)?) to mount[^.]{0,30}(above|over) (any|every|a|your) fireplace",
+      "reason": "Contradicted by Samsung's US support article: 'We do not recommend mounting your TV over a fireplace.' Present the heat check instead."
+    },
+    {
+      "pattern": "Samsung (recommends|approves|says it.s fine)[^.]{0,60}fireplace",
+      "reason": "Samsung's US support article says the opposite (verified 2026-12-30)."
+    },
+    {
+      "pattern": "studies (show|prove|have shown)|experts (agree|say)|industry (research|studies|data) (shows?|suggests?|indicates?)|research (shows|proves)",
+      "reason": "Handwave citation. Name the source (with a ledger row) or drop the sentence."
+    },
+    {
+      "pattern": "(the )?(best|top|#1|number one|cheapest|lowest[- ]priced?) (tv mount(ing|ers?)?|installers?|company)[^.]{0,30}(in |near )?(los angeles|la\\b|l\\.a\\.)",
+      "reason": "Unverifiable superlative. Google and readers discount it, and it invites false-advertising complaints."
+    }
+  ]
+}

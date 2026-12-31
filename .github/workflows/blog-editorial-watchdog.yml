@@ -1,0 +1,40 @@
+name: Blog editorial watchdog
+
+# Fails loudly when the weekly blog-editorial run did not open its pull request.
+#
+# The editorial run itself is a T3 scheduled task on the always-on Kanji Mac
+# (Wednesdays 07:00 Los Angeles). A task that never fires — app closed, Mac
+# asleep or offline, session killed — cannot report its own absence, so this
+# check runs on GitHub instead (the same lesson Tack Tools learned when its
+# Monday run silently skipped two weeks in a row). It asks one question: was a
+# `blog/editorial-*` pull request opened in the last two days? If not, it opens
+# an issue, which notifies the repo owner by email.
+
+on:
+  schedule:
+    - cron: '0 21 * * 3'   # Wednesdays 21:00 UTC (~1–2pm Los Angeles), hours after the run
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Look for this week's editorial PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          since=$(date -u -d '2 days ago' +%Y-%m-%dT%H:%M:%SZ)
+          found=$(gh pr list --repo "$REPO" --state all --limit 20 --json headRefName,createdAt,url \
+            --jq "[.[] | select(.headRefName | startswith(\"blog/editorial-\")) | select(.createdAt >= \"$since\")] | .[0].url // empty")
+          if [ -n "$found" ]; then echo "OK: $found"; exit 0; fi
+          gh label create blog-editorial --color FBCA04 --description "Weekly blog editorial run" --repo "$REPO" 2>/dev/null || true
+          gh issue create --repo "$REPO" --label blog-editorial \
+            --title "Blog editorial run missing — week of $(date -u +%F)" \
+            --body "No \`blog/editorial-*\` pull request was opened in the last two days. The weekly run is a T3 scheduled task on the Kanji Mac (Wednesdays 07:00 America/Los_Angeles). Check that the Mac is on and T3 Code is running, then look at the task's latest thread. To run it by hand: open the ice-mountn-website project in T3 on that Mac and run \`/blog-editorial --auto\`."
+          exit 1
