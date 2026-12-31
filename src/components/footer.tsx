@@ -68,6 +68,7 @@ export function Footer() {
               <li><Link href="/locations" className="hover:text-blue-400 transition-colors">Locations</Link></li>
               <li><Link href="/same-day-tv-mounting" className="hover:text-blue-400 transition-colors">Same-Day Service</Link></li>
               <li><Link href="/discounts" className="hover:text-blue-400 transition-colors">Discounts</Link></li>
+              <li><Link href="/blog" className="hover:text-blue-400 transition-colors">Blog</Link></li>
               <li><Link href="/contact" className="hover:text-blue-400 transition-colors">Contact</Link></li>
               <li><Link href="/trust-and-support" className="hover:text-blue-400 transition-colors">Trust & Support</Link></li>
               <li><Link href="/terms" className="hover:text-blue-400 transition-colors">Terms & Conditions</Link></li>

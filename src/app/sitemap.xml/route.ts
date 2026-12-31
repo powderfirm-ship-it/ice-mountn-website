@@ -1,6 +1,10 @@
 import { NextResponse } from 'next/server'
 import { ALL_CITIES } from '@/data/cities'
 import { toCanonical } from '@/lib/canonical'
+import { getPublishedPosts } from '@/lib/blog'
+
+// Revalidate hourly so a date-gated blog post enters the sitemap on its day.
+export const revalidate = 3600
 
 export async function GET() {
   
@@ -42,7 +46,16 @@ export async function GET() {
     { path: '/customer-reviews', priority: 0.7, changeFreq: 'monthly' },
     { path: '/faq', priority: 0.7, changeFreq: 'monthly' },
     { path: '/discounts', priority: 0.8, changeFreq: 'monthly' },
+    { path: '/blog', priority: 0.7, changeFreq: 'weekly' },
   ]
+
+  // Blog posts — only those whose date has arrived (date-gated)
+  const blogPages = getPublishedPosts().map((p) => ({
+    path: `/blog/${p.slug}`,
+    priority: 0.6,
+    changeFreq: 'monthly',
+    lastmod: p.updated ?? p.date,
+  }))
 
   // Service pages - only canonical paths, exclude legacy slugs
   const servicePages = [
@@ -75,8 +88,9 @@ export async function GET() {
     ...staticPages,
     ...servicePages,
     ...locationPages,
-    ...locationServicePages
-  ]
+    ...locationServicePages,
+    ...blogPages,
+  ] as { path: string; priority: number; changeFreq: string; lastmod?: string }[]
 
   // Generate XML sitemap
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -85,7 +99,7 @@ ${allPages.map(page => {
   const url = toCanonical(page.path)
   return `  <url>
     <loc>${url}</loc>
-    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
+    <lastmod>${page.lastmod ?? new Date().toISOString().split('T')[0]}</lastmod>
     <changefreq>${page.changeFreq}</changefreq>
     <priority>${page.priority}</priority>
   </url>`

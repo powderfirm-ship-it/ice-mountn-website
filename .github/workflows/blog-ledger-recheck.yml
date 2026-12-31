@@ -1,0 +1,62 @@
+name: Blog source re-check
+
+# Weekly: re-renders every source in every published or scheduled post's Claims
+# Ledger (scripts/blog/recheck-published.mjs). Sources change after a post goes
+# live — manufacturers rewrite support pages, agencies update guides. Drift or a
+# newly banned claim opens (or updates) a "Blog source check" issue, which
+# notifies the repo owner by email. A source that will not load is reported as
+# unverified in the job summary, never as a false claim, and never opens an issue. Nothing is edited automatically.
+#
+# Runs on GitHub so it does not depend on any Mac being awake.
+
+on:
+  schedule:
+    - cron: '0 15 * * 1'   # Mondays 15:00 UTC (7–8am Los Angeles)
+  workflow_dispatch:
+
+concurrency:
+  group: blog-ledger-recheck
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  recheck:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Re-verify
+        id: recheck
+        run: |
+          set +e
+          node scripts/blog/recheck-published.mjs --markdown recheck.md
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+      - name: Report as an issue when something needs a look
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATUS: ${{ steps.recheck.outputs.status }}
+        run: |
+          [ -f recheck.md ] || exit 0
+          cat recheck.md >> "$GITHUB_STEP_SUMMARY"
+          # Only real drift / banned claims / pending attestations open an issue.
+          # "Could not load" alone does not: some .gov sites block GitHub's IPs,
+          # and an unloadable page is unverified, never evidence of a change.
+          if [ "$STATUS" = "0" ]; then echo "Nothing needs action (see job summary for any unverified sources)."; exit 0; fi
+          gh label create blog-source-check --color D93F0B --description "Weekly blog ledger re-check" 2>/dev/null || true
+          existing=$(gh issue list --label blog-source-check --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file recheck.md
+          else
+            gh issue create --title "Blog source check — $(date -u +%F)" --label blog-source-check --body-file recheck.md
+          fi
+          [ "$STATUS" = "0" ]

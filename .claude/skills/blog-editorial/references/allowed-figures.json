@@ -1,0 +1,11 @@
+{
+  "_doc": "Figures that may appear in a post WITHOUT a Claims Ledger row. verify-draft.mjs sweeps every %, $, °F, ×, size, weight and duration token; each must match a ledger figure or one of these. Keep this list short: every entry is a number nobody has to prove. Ice Mount'n prices, job counts, install times and hours are NOT here — those are first-party claims that need an attested:// row (see attested-facts.json).",
+  "figures": [
+    "32-inch", "40-inch", "43-inch", "50-inch", "55-inch", "65-inch", "75-inch", "77-inch", "83-inch", "85-inch", "98-inch", "100-inch",
+    "32\"", "40\"", "43\"", "50\"", "55\"", "65\"", "75\"", "77\"", "83\"", "85\"", "98\"", "100\"",
+    "32 inches", "43 inches", "55 inches", "65 inches", "75 inches", "85 inches"
+  ],
+  "_notes": {
+    "TV screen sizes": "Screen sizes are product categories readers shop by ('a 65-inch TV'), not claims. Anything ABOUT a size (weight, mount rating, viewing distance, VESA pattern) still needs a ledger row."
+  }
+}

@@ -6,6 +6,11 @@ import { SERVICES, type ServiceSlug } from "@/data/services";
 import { buildTitle, buildDescription, canonical } from "@/lib/seo";
 import { getCityData } from "@/data/cities";
 import { Metadata } from "next";
+import { CityBlogLinks } from "@/components/blog/city-blog-links";
+
+// Daily ISR so a blog post that goes live on its date gets linked from the city
+// pages it covers without waiting for a deploy.
+export const revalidate = 86400;
 
 interface CityPageProps {
   params: Promise<{
@@ -211,6 +216,7 @@ export default async function CityPage({ params }: CityPageProps) {
         localFaqs={localFaqs}
         data={data}
       />
+      <CityBlogLinks citySlug={resolvedParams.city} cityName={cityName} />
     </SiteLayout>
   );
 }

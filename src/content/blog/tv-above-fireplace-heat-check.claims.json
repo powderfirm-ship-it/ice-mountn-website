@@ -1,0 +1,117 @@
+{
+  "topic": "tv-above-fireplace-heat-check",
+  "built": "2026-12-30",
+  "claims": [
+    {
+      "id": "f1",
+      "claim": "Samsung does not recommend mounting a TV over a fireplace",
+      "url": "https://www.samsung.com/us/support/answer/ANS10006945/",
+      "quote": "We do not recommend mounting your TV over a fireplace.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "f2",
+      "claim": "Samsung's heat limit for its TVs",
+      "figure": "104°F",
+      "url": "https://www.samsung.com/us/support/answer/ANS10006945/",
+      "quote": "Samsung TVs should never exceed 104°F.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "f3",
+      "claim": "Samsung: light a fire and check the temperature before deciding",
+      "url": "https://www.samsung.com/us/support/answer/ANS10006945/",
+      "quote": "light a fire and check the temperature first",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "f4",
+      "claim": "Samsung: wood-burning fireplaces can leave ash on the TV and vents",
+      "url": "https://www.samsung.com/us/support/answer/ANS10006945/",
+      "quote": "ash could accumulate on the TV and its vents",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "f5",
+      "claim": "Samsung: above a fireplace the TV is well above seated eye level; consider an angled mount",
+      "url": "https://www.samsung.com/us/support/answer/ANS10006945/",
+      "quote": "it will be well above eye level when you're sitting down. Consider getting a mount that can be angled to make it easier on your neck.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "f6",
+      "claim": "Samsung's general height suggestion: 42 inches from floor to TV center",
+      "figure": "42 inches",
+      "url": "https://www.samsung.com/us/support/answer/ANS10006945/",
+      "quote": "you can mount your TV 42 inches from the floor to the center of the TV",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "f7",
+      "claim": "TCL's C635K manual: install away from heat sources, naming fireplaces",
+      "url": "https://support-downloads.tcl.com/file/Manual/User%20Manuals/01BTMKY56ZK2M6XQCSTJFZOXSRN4SJKRP2/43-75C635K_User%20Manual.pdf",
+      "quote": "Install the appliance away from any source of heat (fireplace, etc.)",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "f8",
+      "claim": "TCL's C635K manual operating temperature range",
+      "figure": "95°F",
+      "figures": [
+        "95°F",
+        "41°F",
+        "35°C",
+        "5°C"
+      ],
+      "url": "https://support-downloads.tcl.com/file/Manual/User%20Manuals/01BTMKY56ZK2M6XQCSTJFZOXSRN4SJKRP2/43-75C635K_User%20Manual.pdf",
+      "quote": "Operating Conditions Temperature 5°C - 35°C (41°F - 95°F)",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "f9",
+      "claim": "An LG owner's manual (UK edition) warns against placing the TV near heat sources",
+      "url": "https://www.lg.com/content/dam/channel/wcms/uk/support/products/documents/Eng.pdf",
+      "quote": "Do not place the TV near or on sources of heat, as this may result in fire or other damage.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "f10",
+      "claim": "That LG manual's operating temperature range",
+      "figure": "40 °C",
+      "figures": [
+        "40 °C",
+        "0 °C"
+      ],
+      "url": "https://www.lg.com/content/dam/channel/wcms/uk/support/products/documents/Eng.pdf",
+      "quote": "Operating Temperature : 0 °C to 40 °C",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "f11",
+      "claim": "MantelMount (pull-down mount maker) handles change colour at 110 degrees as a heat warning",
+      "figure": "110 degrees",
+      "url": "https://www.mantelmount.com/pages/mantelmount-safety",
+      "quote": "We have mount handles that turn red at 110 degrees to warn the customer if the heat from a burning fireplace is too high for your TV and sound bar.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "f12",
+      "claim": "MantelMount does not suggest keeping the TV lowered while the fireplace is on",
+      "url": "https://www.mantelmount.com/pages/faq",
+      "quote": "we don't suggest your TV be in the lowered position when your fireplace is turned on",
+      "tier": 1,
+      "verified": "2026-12-30"
+    }
+  ]
+}

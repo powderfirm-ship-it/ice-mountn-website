@@ -1,0 +1,61 @@
+name: Blog fact gate
+
+# Runs the fact gate (scripts/blog/verify-draft.mjs) on every blog post a pull
+# request adds or changes under src/content/blog/. The gate renders each Claims
+# Ledger source in headless Chromium and fails any quote that is no longer on
+# the live page, any number without a ledger row, and any banned claim. A red
+# check means: do not merge until the post is fixed or the source re-verified.
+#
+# Drafts (src/content/blog/drafts/) are not checked here — they are not
+# published by a merge. The weekly editorial PR's report lists their status.
+
+on:
+  pull_request:
+    paths:
+      - 'src/content/blog/**'
+      - 'scripts/blog/**'
+      - '.claude/skills/blog-editorial/references/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Gate changed posts
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$BASE" ]; then
+            posts=$(git diff --name-only --diff-filter=AM "$BASE" HEAD -- 'src/content/blog/*.md' 'src/content/blog/*.claims.json' \
+              | grep -v '/drafts/' | sed 's/\.claims\.json$/.md/' | sort -u)
+          else
+            posts=$(ls src/content/blog/*.md 2>/dev/null || true)
+          fi
+          # Reference or script changes re-check every live post.
+          if [ -n "$BASE" ] && git diff --name-only "$BASE" HEAD | grep -qE '^(scripts/blog/|\.claude/skills/blog-editorial/references/)'; then
+            posts=$(ls src/content/blog/*.md 2>/dev/null || true)
+          fi
+          [ -z "$posts" ] && { echo "No published posts changed."; exit 0; }
+          status=0
+          for p in $posts; do
+            [ -f "$p" ] || continue
+            echo "::group::$p"
+            # --unverified-ok: some .gov sites 403 GitHub runner IPs. That is UNVERIFIED,
+            # not false (iron rule 2); the strict gate runs on the Kanji Mac weekly run.
+            node scripts/blog/verify-draft.mjs "$p" --unverified-ok || status=1
+            echo "::endgroup::"
+          done
+          exit $status

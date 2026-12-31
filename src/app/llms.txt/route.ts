@@ -4,6 +4,7 @@ Contact: contact@icemountn.com
 Homepage: https://www.icemountn.com
 Policy: https://www.icemountn.com/terms
 Sitemap: https://www.icemountn.com/sitemap.xml
+Blog: https://www.icemountn.com/blog
 User-Agent: GPTBot
 Allow: /
 User-Agent: ChatGPT-User

@@ -1,0 +1,69 @@
+{
+  "_doc": "Machine-readable mirror of the 'Verified source table' in facts-and-citations.md. scripts/blog/check-sources.mjs re-renders each URL every editorial run (Phase 2 tripwire) and reports any quote that is no longer on the page. Edit both files together. `rendered` = last date every quote was confirmed.",
+  "rendered": "2026-12-30",
+  "sources": [
+    {
+      "topic": "CSLB minor-work licence threshold",
+      "url": "https://www.cslb.ca.gov/Resources/IndustryBulletins/2024/AB%202622%20Implementation.FINAL.pdf",
+      "quotes": [
+        "increases the minor work license exemption from $500 to $1,000, but there is a catch: the work cannot require a permit, and the unlicensed person cannot employ anyone for the project.",
+        "Starting January 1, 2025",
+        "a license is required - even if the project is less than $1,000.",
+        "Unlicensed individuals can now advertise for work up to $1,000 (from $500) provided they disclose in the advertisement that they are not licensed."
+      ]
+    },
+    {
+      "topic": "Deposit deductions — statute",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5",
+      "quotes": ["The repair of damages to the premises, exclusive of ordinary wear and tear, caused by the tenant or by a guest or licensee of the tenant."]
+    },
+    {
+      "topic": "Deposit deductions — holes in walls (DRE 2026 guide)",
+      "url": "https://www.dre.ca.gov/Publications/ResourceGuidebook/2026_Landlord_Tenant_Guide.pdf",
+      "quotes": ["a large number of holes in the walls or ceiling that require filling with plaster, or that otherwise require patching and repainting, could justify withholding the cost of repainting"]
+    },
+    {
+      "topic": "Deposit deductions — Courts self-help",
+      "url": "https://selfhelp.courts.ca.gov/guide-security-deposits-california",
+      "quotes": ["Repairing damage, other than normal wear and tear, caused by the tenant and the tenant's guests"]
+    },
+    {
+      "topic": "Earthquake prep — LA County",
+      "url": "https://ready.lacounty.gov/earthquakes/",
+      "quotes": ["Secure televisions, monitors, bookcases or other items that hang on walls."]
+    },
+    {
+      "topic": "Earthquake prep — Earthquake Country Alliance",
+      "url": "https://www.earthquakecountry.org/step1/",
+      "quotes": ["Secure computers and TVs with special straps."]
+    },
+    {
+      "topic": "TV tip-overs — CPSC 2022",
+      "url": "https://www.cpsc.gov/Newsroom/News-Releases/2022/CPSC-Injury-and-Fatality-Report-Shows-Despite-Some-Progress-Need-for-TV-and-Furniture-Tip-Over-Prevention-Remains-Strong",
+      "quotes": [
+        "since 2000, there have been 581 tip-over fatalities involving furniture, TVs, or appliances, of which 472 were children (81%, ages 17 years and younger)",
+        "71% of all child fatalities involved a television"
+      ]
+    },
+    {
+      "topic": "Over-fireplace and drywall — Samsung US",
+      "url": "https://www.samsung.com/us/support/answer/ANS10006945/",
+      "quotes": [
+        "We do not recommend mounting your TV over a fireplace.",
+        "Samsung TVs should never exceed 104°F.",
+        "light a fire and check the temperature first",
+        "ash could accumulate on the TV and its vents",
+        "If you don't attach the mount to a stud, you can use drywall anchors (toggle bolts), but you need to make sure the wall can hold the weight of the TV."
+      ]
+    },
+    {
+      "topic": "Frame wall gap — Samsung Canada Slim Fit",
+      "url": "https://www.samsung.com/ca/tv-accessories/slim-fit-wall-mount-wmn-b50eb-za/",
+      "quotes": [
+        "Samsung conventional wall mounts leave a TV-to-wall gap of 25 mm or more",
+        "3 mm with Samsung The Frame Y21/Y22 43\" - 85\"",
+        "Actual distance from wall to TV may vary based on wall type"
+      ]
+    }
+  ]
+}
