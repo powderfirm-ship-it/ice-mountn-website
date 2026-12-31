@@ -15,27 +15,38 @@
     {
       "topic": "Deposit deductions — statute",
       "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5",
-      "quotes": ["The repair of damages to the premises, exclusive of ordinary wear and tear, caused by the tenant or by a guest or licensee of the tenant."]
+      "quotes": [
+        "The repair of damages to the premises, exclusive of ordinary wear and tear, caused by the tenant or by a guest or licensee of the tenant."
+      ]
     },
     {
       "topic": "Deposit deductions — holes in walls (DRE 2026 guide)",
       "url": "https://www.dre.ca.gov/Publications/ResourceGuidebook/2026_Landlord_Tenant_Guide.pdf",
-      "quotes": ["a large number of holes in the walls or ceiling that require filling with plaster, or that otherwise require patching and repainting, could justify withholding the cost of repainting"]
+      "quotes": [
+        "a large number of holes in the walls or ceiling that require filling with plaster, or that otherwise require patching and repainting, could justify withholding the cost of repainting"
+      ]
     },
     {
       "topic": "Deposit deductions — Courts self-help",
       "url": "https://selfhelp.courts.ca.gov/guide-security-deposits-california",
-      "quotes": ["Repairing damage, other than normal wear and tear, caused by the tenant and the tenant's guests"]
+      "quotes": [
+        "Repairing damage, other than normal wear and tear, caused by the tenant and the tenant's guests"
+      ]
     },
     {
       "topic": "Earthquake prep — LA County",
       "url": "https://ready.lacounty.gov/earthquakes/",
-      "quotes": ["Secure televisions, monitors, bookcases or other items that hang on walls."]
+      "quotes": [
+        "Secure televisions, monitors, bookcases or other items that hang on walls."
+      ]
     },
     {
       "topic": "Earthquake prep — Earthquake Country Alliance",
       "url": "https://www.earthquakecountry.org/step1/",
-      "quotes": ["Secure computers and TVs with special straps."]
+      "quotes": [
+        "Secure computers and TVs with special straps.",
+        "55% of the injuries during this earthquake were caused by falling furniture or objects."
+      ]
     },
     {
       "topic": "TV tip-overs — CPSC 2022",
@@ -63,6 +74,97 @@
         "Samsung conventional wall mounts leave a TV-to-wall gap of 25 mm or more",
         "3 mm with Samsung The Frame Y21/Y22 43\" - 85\"",
         "Actual distance from wall to TV may vary based on wall type"
+      ]
+    },
+    {
+      "topic": "In-wall power — SANUS BSA-IWP701 kit manual",
+      "url": "https://www.sanus.com/assets/products/bsa-iwp701/documents/BSA_IWP701_IM_230421.pdf",
+      "quotes": [
+        "Do not install power supply cord 03 within wall cavity.",
+        "ONLY intended for use on 15 ampere branch circuits.",
+        "Minimum Space into Wall: 3 in.",
+        "Minimum Drywall Thickness: 1/2 in.",
+        "Maximum Distance: 6 feet Maximum Height: 5 feet",
+        "should be installed in conformance with current local and/or the National Electrical Code."
+      ]
+    },
+    {
+      "topic": "In-wall power — SANUS SA-IWBIWP1 kit manual",
+      "url": "https://sanus.com/assets/products/sa-iwbiwp1/documents/SA_IWBIWP1_IM_241015.pdf",
+      "quotes": [
+        "RISK OF FIRE - DO NOT install power supply cord within the wall cavity.",
+        "Junction Box with Pre-Wired Outlet and 6ft In-wall Rated Cable"
+      ]
+    },
+    {
+      "topic": "In-wall power — Cal. Title 8 § 2500.8 (workplaces only)",
+      "url": "https://www.dir.ca.gov/Title8/2500_8.html",
+      "quotes": [
+        "where concealed behind building walls, ceilings, or floors"
+      ]
+    },
+    {
+      "topic": "LA City electrical permits — LADBS FAQ",
+      "url": "https://dbs.lacity.gov/node/2516",
+      "quotes": [
+        "Any time you alter, repair, add, relocate, or modify existing electrical wiring, you will need an electrical permit."
+      ]
+    },
+    {
+      "topic": "LA City electrical permits — LAMC 93.0201",
+      "url": "https://codelibrary.amlegal.com/codes/los_angeles/latest/lamc/0-0-0-183903",
+      "quotes": [
+        "install, alter, reconstruct, or repair any electrical wiring unless a permit therefor has been obtained from the Department except as otherwise provided in this Code."
+      ]
+    },
+    {
+      "topic": "LA City electrical permits — LAMC 93.0202 exceptions",
+      "url": "https://codelibrary.amlegal.com/codes/los_angeles/latest/lamc/0-0-0-183915",
+      "quotes": [
+        "portable appliance energized by means of a cord or cable having an attachment plug end, when that cord or cable is permitted by this Code."
+      ]
+    },
+    {
+      "topic": "LA County electrical permits — Public Works",
+      "url": "https://permits.lacounty.gov/?p=1178",
+      "quotes": [
+        "including the installation, alteration, reconstruction or repair of any electrical wiring, devices, appliances, apparatus, or equipment"
+      ]
+    },
+    {
+      "topic": "Earthquake prep — City of LA 2022 ShakeOut newsletter",
+      "url": "https://emergency.lacity.gov/sites/g/files/wph1791/files/2022-11/2022%20The%20Great%20ShakeOut%20Newsletter.pdf",
+      "quotes": [
+        "Ensure your TV is properly mounted and secured into the wall",
+        "Avoid hanging anything above your head as it can fall and cause injuries"
+      ]
+    },
+    {
+      "topic": "Earthquake prep — ECA televisions page",
+      "url": "https://www.earthquakecountry.org/step1/televisions/",
+      "quotes": [
+        "Televisions can easily tip over or fall during earthquakes.",
+        "When possible, securing a TV to a wall with a mounting kit (available where TVs are sold or online) is perhaps the best choice. Carefully follow the manufacturer’s instructions.",
+        "If the furniture the TV is on is tall, properly secure it to studs in the wall"
+      ]
+    },
+    {
+      "topic": "TV tip-overs — CPSC February 2026 release",
+      "url": "https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Urges-Fans-Anchor-TVs-and-Furniture-Before-Super-Bowl-LX",
+      "quotes": [
+        "From 2020-2022, CPSC estimates that U.S. emergency departments treated an average of 17,800 injuries",
+        "If anchoring is not possible, place TVs on a sturdy, low base, push the TV back as far as possible, and keep cables and cords out of reach."
+      ]
+    },
+    {
+      "topic": "Wall mount requirements — SANUS VLF828 manual",
+      "url": "https://www.sanus.com/assets/products/vlf828/documents/VLF828_IM_240926.pdf",
+      "quotes": [
+        "DO NOT INSTALL INTO DRYWALL ALONE — DRYWALL ALONE WILL NOT HOLD THE WEIGHT OF YOUR TV",
+        "The wall must be capable of supporting five times the weight of the TV and mount combined",
+        "Be sure to drill into the center of the stud.",
+        "DO NOT over-tighten the lag bolts",
+        "Never drill into the mortar between blocks."
       ]
     }
   ]

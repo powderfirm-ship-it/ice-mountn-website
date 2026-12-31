@@ -1,0 +1,163 @@
+{
+  "topic": "hide-tv-wires-in-wall-los-angeles",
+  "built": "2026-12-30",
+  "claims": [
+    {
+      "id": "w1",
+      "claim": "SANUS's Cable Concealer Power Grommet Kit manual (BSA-IWP701): the kit's power supply cord must not go inside the wall cavity (fire and shock warning)",
+      "url": "https://www.sanus.com/assets/products/bsa-iwp701/documents/BSA_IWP701_IM_230421.pdf",
+      "quote": "Do not install power supply cord 03 within wall cavity.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "w2",
+      "claim": "A second SANUS manual (SA-IWBIWP1 media enclosure power kit) calls a power supply cord in the wall a fire risk",
+      "url": "https://sanus.com/assets/products/sa-iwbiwp1/documents/SA_IWBIWP1_IM_241015.pdf",
+      "quote": "RISK OF FIRE - DO NOT install power supply cord within the wall cavity.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "w3",
+      "claim": "That SA-IWBIWP1 kit supplies a separate in-wall rated cable with a pre-wired outlet for the part that goes in the wall",
+      "figure": "6ft",
+      "url": "https://sanus.com/assets/products/sa-iwbiwp1/documents/SA_IWBIWP1_IM_241015.pdf",
+      "quote": "Junction Box with Pre-Wired Outlet and 6ft In-wall Rated Cable",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "w4",
+      "claim": "SANUS BSA-IWP701: only for 15 ampere branch circuits",
+      "figure": "15 ampere",
+      "url": "https://www.sanus.com/assets/products/bsa-iwp701/documents/BSA_IWP701_IM_230421.pdf",
+      "quote": "ONLY intended for use on 15 ampere branch circuits.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "w5",
+      "claim": "SANUS BSA-IWP701 wall requirements: at least 3 in. of space in the wall",
+      "figure": "3 in.",
+      "url": "https://www.sanus.com/assets/products/bsa-iwp701/documents/BSA_IWP701_IM_230421.pdf",
+      "quote": "Minimum Space into Wall: 3 in.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "w6",
+      "claim": "SANUS BSA-IWP701 wall requirements: drywall at least 1/2 in. thick",
+      "figure": "1/2 in.",
+      "figures": [
+        "1/2 in.",
+        "2 in."
+      ],
+      "url": "https://www.sanus.com/assets/products/bsa-iwp701/documents/BSA_IWP701_IM_230421.pdf",
+      "quote": "Minimum Drywall Thickness: 1/2 in.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "w7",
+      "claim": "SANUS BSA-IWP701: maximum distance 6 feet, maximum height 5 feet",
+      "figure": "6 feet",
+      "figures": [
+        "6 feet",
+        "5 feet"
+      ],
+      "url": "https://www.sanus.com/assets/products/bsa-iwp701/documents/BSA_IWP701_IM_230421.pdf",
+      "quote": "Maximum Distance: 6 feet Maximum Height: 5 feet",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "w8",
+      "claim": "SANUS BSA-IWP701: blown-in insulation may mean removing some of it",
+      "url": "https://www.sanus.com/assets/products/bsa-iwp701/documents/BSA_IWP701_IM_230421.pdf",
+      "quote": "with blown-in type insulation may require removal of some insulation inside the cavity.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "w9",
+      "claim": "SANUS BSA-IWP701: should be installed to current local code and/or the National Electrical Code",
+      "url": "https://www.sanus.com/assets/products/bsa-iwp701/documents/BSA_IWP701_IM_230421.pdf",
+      "quote": "should be installed in conformance with current local and/or the National Electrical Code.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "w10",
+      "claim": "SANUS WSIWP1 (a speaker version of the kit): a horizontal fire block stud means opening and repairing drywall; SANUS recommends a professional",
+      "url": "https://www.sanus.com/assets/products/wsiwp1/documents/WSIWP1_IM_200828.pdf",
+      "quote": "This requires removal, then repair of drywall, to gain access to that stud. We recommend you consult a professional.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "w11",
+      "claim": "Legrand says its CMK70 kit needs no electrician or hard-wiring (the maker's claim, not the City's answer)",
+      "url": "https://www.legrand.us/wire-and-cable-management/raceway-and-cord-covers/tv-mounting-kits/flat-screen-tv-cord-and-cable-power-kit/p/cmk70",
+      "quote": "allows you to run low voltage cables such as HDMI cables and other component cabling in the wall and out of sight - no electrician or hard-wiring required.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "w12",
+      "claim": "California's Electrical Safety Orders for WORKPLACES (Title 8, section 2500.8) bar flexible cords concealed behind building walls — a workplace rule, not a home rule",
+      "url": "https://www.dir.ca.gov/Title8/2500_8.html",
+      "quote": "where concealed behind building walls, ceilings, or floors",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "w13",
+      "claim": "Trade magazine EC&M's summary of National Electrical Code section 400.12 (2017 edition): extension cords and power-supply cords may not be concealed by walls, floors or ceilings",
+      "url": "https://www.ecmweb.com/national-electrical-code/qa/article/20902690/code-qa-portable-cords",
+      "quote": "aren’t permitted to be concealed by walls, floors, or ceilings",
+      "tier": 3,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "w14",
+      "claim": "LADBS (City of Los Angeles): changing or adding to existing wiring needs an electrical permit; the code lists exceptions",
+      "url": "https://dbs.lacity.gov/node/2516",
+      "quote": "Any time you alter, repair, add, relocate, or modify existing electrical wiring, you will need an electrical permit.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "w15",
+      "claim": "Los Angeles Municipal Code section 93.0201 states the permit rule",
+      "url": "https://codelibrary.amlegal.com/codes/los_angeles/latest/lamc/0-0-0-183903",
+      "quote": "install, alter, reconstruct, or repair any electrical wiring unless a permit therefor has been obtained from the Department except as otherwise provided in this Code.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "w16",
+      "claim": "LAMC section 93.0202 exception: portable appliance with a plug-in cord needs no permit, when the code permits that cord",
+      "url": "https://codelibrary.amlegal.com/codes/los_angeles/latest/lamc/0-0-0-183915",
+      "quote": "portable appliance energized by means of a cord or cable having an attachment plug end, when that cord or cable is permitted by this Code.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "w17",
+      "claim": "LA County Public Works page: electrical permit needed for installing, altering or repairing wiring or devices (County-served areas)",
+      "url": "https://permits.lacounty.gov/?p=1178",
+      "quote": "including the installation, alteration, reconstruction or repair of any electrical wiring, devices, appliances, apparatus, or equipment",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "w18",
+      "claim": "EC&M's summary of NEC section 400.12 (2017 edition): cords may not be attached to building surfaces either (relevant to stick-on covers)",
+      "url": "https://www.ecmweb.com/national-electrical-code/qa/article/20902690/code-qa-portable-cords",
+      "quote": "aren’t permitted to be attached to building surfaces.",
+      "tier": 3,
+      "verified": "2026-12-30"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "topic": "earthquake-secure-tv-wall-mount-los-angeles",
+  "built": "2026-12-30",
+  "claims": [
+    {
+      "id": "e1",
+      "claim": "LA County tells residents to secure TVs that hang on walls",
+      "url": "https://ready.lacounty.gov/earthquakes/",
+      "quote": "Secure televisions, monitors, bookcases or other items that hang on walls.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "e2",
+      "claim": "City of LA Emergency Management 2022 ShakeOut newsletter: TV should be properly mounted and secured into the wall",
+      "url": "https://emergency.lacity.gov/sites/g/files/wph1791/files/2022-11/2022%20The%20Great%20ShakeOut%20Newsletter.pdf",
+      "quote": "Ensure your TV is properly mounted and secured into the wall",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "e3",
+      "claim": "Same City newsletter: avoid hanging things above your head",
+      "url": "https://emergency.lacity.gov/sites/g/files/wph1791/files/2022-11/2022%20The%20Great%20ShakeOut%20Newsletter.pdf",
+      "quote": "Avoid hanging anything above your head as it can fall and cause injuries",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "e4",
+      "claim": "Earthquake Country Alliance: TVs can easily tip over or fall in earthquakes",
+      "url": "https://www.earthquakecountry.org/step1/televisions/",
+      "quote": "Televisions can easily tip over or fall during earthquakes.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "e5",
+      "claim": "Earthquake Country Alliance: a wall mounting kit is perhaps the best choice when possible; follow the maker’s instructions",
+      "url": "https://www.earthquakecountry.org/step1/televisions/",
+      "quote": "When possible, securing a TV to a wall with a mounting kit (available where TVs are sold or online) is perhaps the best choice. Carefully follow the manufacturer’s instructions.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "e6",
+      "claim": "Earthquake Country Alliance strap option: strap the TV to its furniture; if that furniture is tall, secure it to studs",
+      "url": "https://www.earthquakecountry.org/step1/televisions/",
+      "quote": "If the furniture the TV is on is tall, properly secure it to studs in the wall",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "e7",
+      "claim": "Earthquake Country Alliance, citing a UCLA study: 55% of injuries in the 1994 Northridge earthquake came from falling furniture or objects",
+      "figure": "55%",
+      "url": "https://www.earthquakecountry.org/step1/",
+      "quote": "55% of the injuries during this earthquake were caused by falling furniture or objects.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "e8",
+      "claim": "CPSC (February 2026 release): estimated average of 17,800 tip-over injuries a year treated in U.S. emergency departments, 2020-2022 (all tip-overs, not TVs only, not earthquakes)",
+      "figure": "17,800 injuries",
+      "url": "https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Urges-Fans-Anchor-TVs-and-Furniture-Before-Super-Bowl-LX",
+      "quote": "From 2020-2022, CPSC estimates that U.S. emergency departments treated an average of 17,800 injuries",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "e9",
+      "claim": "CPSC fallback if you cannot anchor: sturdy low base, pushed back, cords out of reach",
+      "url": "https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Urges-Fans-Anchor-TVs-and-Furniture-Before-Super-Bowl-LX",
+      "quote": "If anchoring is not possible, place TVs on a sturdy, low base, push the TV back as far as possible, and keep cables and cords out of reach.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "e10",
+      "claim": "SANUS VLF828 full-motion mount manual: do not install into drywall alone",
+      "url": "https://www.sanus.com/assets/products/vlf828/documents/VLF828_IM_240926.pdf",
+      "quote": "DO NOT INSTALL INTO DRYWALL ALONE — DRYWALL ALONE WILL NOT HOLD THE WEIGHT OF YOUR TV",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "e11",
+      "claim": "SANUS VLF828: wall must support five times the weight of TV and mount combined",
+      "figure": "five times",
+      "url": "https://www.sanus.com/assets/products/vlf828/documents/VLF828_IM_240926.pdf",
+      "quote": "The wall must be capable of supporting five times the weight of the TV and mount combined",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "e12",
+      "claim": "SANUS VLF828: drill into the center of the stud",
+      "url": "https://www.sanus.com/assets/products/vlf828/documents/VLF828_IM_240926.pdf",
+      "quote": "Be sure to drill into the center of the stud.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "e13",
+      "claim": "SANUS VLF828: tighten lag bolts firmly but do not over-tighten",
+      "url": "https://www.sanus.com/assets/products/vlf828/documents/VLF828_IM_240926.pdf",
+      "quote": "DO NOT over-tighten the lag bolts",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "e14",
+      "claim": "SANUS VLF828 on concrete block: never drill into the mortar between blocks",
+      "url": "https://www.sanus.com/assets/products/vlf828/documents/VLF828_IM_240926.pdf",
+      "quote": "Never drill into the mortar between blocks.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "e15",
+      "claim": "Samsung (its TVs): toggle bolts possible without a stud, but you must make sure the wall can hold the TV",
+      "url": "https://www.samsung.com/us/support/answer/ANS10006945/",
+      "quote": "If you don't attach the mount to a stud, you can use drywall anchors (toggle bolts), but you need to make sure the wall can hold the weight of the TV.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "e16",
+      "claim": "CPSC AnchorIt.gov: plaster is more likely in older homes; thumbtack test tells plaster from drywall",
+      "url": "https://www.anchorit.gov/how-to-anchor/how-to-install-a-kit/",
+      "quote": "A sign that you have plaster and not drywall is if you try to push a thumbtack into it and it doesn’t break the surface.",
+      "tier": 1,
+      "verified": "2026-12-30"
+    }
+  ]
+}
