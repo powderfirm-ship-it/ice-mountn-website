@@ -16,7 +16,7 @@ export const locations: LocationData[] = [
     landmarks: ["Santa Monica Pier", "Third Street Promenade", "Santa Monica Beach"],
     description: "Professional TV mounting services in Santa Monica, from beachside condos to downtown apartments. Renter-friendly solutions for all Santa Monica residences.",
     metaTitle: "TV Mounting Santa Monica | Renter-Friendly Same-Day Install",
-    metaDescription: "Professional TV mounting in Santa Monica. Renter-friendly, same-day service available. Licensed technicians serving condos, apartments & homes near the pier."
+    metaDescription: "Professional TV mounting in Santa Monica. Renter-friendly, same-day service available. Insured technicians serving condos, apartments & homes near the pier."
   },
   {
     slug: "westwood",

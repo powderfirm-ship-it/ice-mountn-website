@@ -100,7 +100,7 @@ export function CityPageClient({
           <div className="max-w-4xl mx-auto text-center">
             <Badge className="bg-blue-100 text-blue-800 border-blue-200 mb-4">
               <Shield className="h-4 w-4 mr-1" />
-              Licensed & Insured
+              Insured
             </Badge>
             
             <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
@@ -108,7 +108,7 @@ export function CityPageClient({
             </h1>
             
             <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-              Serving {cityName} neighborhoods from {neighborhoods.slice(0, 2).join(" to ")} with licensed & insured technicians.
+              Serving {cityName} neighborhoods from {neighborhoods.slice(0, 2).join(" to ")} with insured technicians.
               {isCampus ? ' Student housing and dorm installations with RA approval.' : ' Apartment and condo installations that protect your security deposit.'}
               {landmarks.length > 0 && ` We've installed TVs in apartments near ${landmarks[0]} and ${landmarks[1] || landmarks[0]}, handling everything from luxury condos to historic homes.`}
             </p>
@@ -161,7 +161,7 @@ export function CityPageClient({
             <div className="flex items-center justify-center space-x-6 text-sm text-gray-600">
               <div className="flex items-center">
                 <Shield className="h-4 w-4 mr-1" />
-                Licensed & insured in {cityName}
+                Insured in {cityName}
               </div>
               <div className="flex items-center">
                 <Star className="h-4 w-4 mr-1 fill-yellow-400 text-yellow-400" />

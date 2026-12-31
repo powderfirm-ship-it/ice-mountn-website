@@ -455,7 +455,7 @@ export default async function CityServicePage({
               </h2>
               <p className="text-lg text-gray-600 mb-8">
                 Professional {serviceData.title.toLowerCase()} installation with same-day service available. 
-                Licensed and insured technicians serving {city.name} and surrounding areas.
+                Insured technicians serving {city.name} and surrounding areas.
               </p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="text-center">

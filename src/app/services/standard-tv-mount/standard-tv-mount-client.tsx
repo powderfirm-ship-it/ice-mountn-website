@@ -79,7 +79,7 @@ export default function StandardTVMountClient() {
   ];
 
   const benefits = [
-    "Professional installation by licensed technicians",
+    "Professional installation by insured technicians",
     "Heavy-duty mounting hardware included",
     "Basic cable management and concealment",
     "Level and tilt adjustment",
@@ -120,7 +120,7 @@ export default function StandardTVMountClient() {
             </h1>
             <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
               Professional wall mounting for large and cinematic flat-panel TVs. 
-              Our licensed technicians ensure secure installation with basic cable management.
+              Our insured technicians ensure secure installation with basic cable management.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
@@ -147,7 +147,7 @@ export default function StandardTVMountClient() {
             <div className="flex items-center justify-center space-x-6 text-sm text-gray-600">
               <div className="flex items-center">
                 <Shield className="h-4 w-4 mr-1" />
-                Licensed & insured
+                Insured
               </div>
               <div className="flex items-center">
                 <Star className="h-4 w-4 mr-1 fill-yellow-400 text-yellow-400" />

@@ -33,10 +33,10 @@ export const SERVICES: Record<ServiceSlug, {
   "cable-concealment": {
     title: "In‑Wall Cable Concealment",
     h1: "In‑Wall Cable Concealment",
-    description: "Hide power and data lines in‑wall for a clean, code‑compliant look.",
+    description: "Hide HDMI, audio, and data cables in‑wall for a clean look.",
     canonicalPath: "/services/cable-concealment",
     icon: "cable",
-    bullets: ["Outlet + power bridge", "Data/HDMI runs", "Code compliant", "Clean aesthetic"]
+    bullets: ["Data/HDMI runs", "Wall plates", "Tidy equipment end", "Clean aesthetic"]
   },
   "soundbar-mounting": {
     title: "Sound‑bar / Speaker Mounting",

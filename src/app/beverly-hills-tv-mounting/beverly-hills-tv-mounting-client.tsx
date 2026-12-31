@@ -143,7 +143,7 @@ export default function BeverlyHillsTVMountingClient() {
               </div>
               <div className="flex items-center">
                 <Shield className="h-4 w-4 text-blue-500 mr-2" />
-                <span>Licensed & Insured</span>
+                <span>Insured</span>
               </div>
               <div className="flex items-center">
                 <Star className="h-4 w-4 text-yellow-500 mr-2" />

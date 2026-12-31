@@ -21,8 +21,8 @@ export default function SameDayTVMountingClient() {
     },
     {
       icon: <Shield className="h-6 w-6 text-blue-600" />,
-      title: "Licensed & Insured",
-      description: "Fully licensed technicians with liability insurance for urgent installations"
+      title: "Insured",
+      description: "Ice Mount'n is an insured company, so you can book a same-day install with confidence"
     },
     {
       icon: <Wrench className="h-6 w-6 text-blue-600" />,
@@ -76,7 +76,7 @@ export default function SameDayTVMountingClient() {
     "@context": "https://schema.org",
     "@type": "Service",
     "name": "Same-Day TV Mounting Los Angeles",
-    "description": "Urgent and emergency TV mounting service available today throughout Los Angeles. Renter-friendly, licensed technicians with same-day installation.",
+    "description": "Urgent and emergency TV mounting service available today throughout Los Angeles. Renter-friendly, insured technicians with same-day installation.",
     "provider": {
       "@type": "LocalBusiness",
       "name": "Ice Mount'n",
@@ -127,7 +127,7 @@ export default function SameDayTVMountingClient() {
               Same-Day TV Mounting in Los Angeles
             </h1>
             <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-              Need urgent TV installation today? Our licensed technicians provide emergency
+              Need urgent TV installation today? Our insured technicians provide emergency
               and same-day TV mounting throughout LA with renter-friendly, damage-free mounting options.
               Book online now and we'll arrive within hours!
             </p>
@@ -161,7 +161,7 @@ export default function SameDayTVMountingClient() {
               </div>
               <div className="flex items-center">
                 <Shield className="h-4 w-4 mr-1" />
-                Licensed & insured
+                Insured
               </div>
               <div className="flex items-center">
                 <Home className="h-4 w-4 mr-1" />
