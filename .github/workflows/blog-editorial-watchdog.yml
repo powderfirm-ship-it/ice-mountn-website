@@ -3,7 +3,7 @@ name: Blog editorial watchdog
 # Fails loudly when the weekly blog-editorial run did not open its pull request.
 #
 # The editorial run itself is a T3 scheduled task on the always-on Kanji Mac
-# (Wednesdays 07:00 Los Angeles). A task that never fires — app closed, Mac
+# (Wednesdays 07:00 Mac time, America/Denver = 14:00 UTC). A task that never fires — app closed, Mac
 # asleep or offline, session killed — cannot report its own absence, so this
 # check runs on GitHub instead (the same lesson Tack Tools learned when its
 # Monday run silently skipped two weeks in a row). It asks one question: was a
@@ -36,5 +36,5 @@ jobs:
           gh label create blog-editorial --color FBCA04 --description "Weekly blog editorial run" --repo "$REPO" 2>/dev/null || true
           gh issue create --repo "$REPO" --label blog-editorial \
             --title "Blog editorial run missing — week of $(date -u +%F)" \
-            --body "No \`blog/editorial-*\` pull request was opened in the last two days. The weekly run is a T3 scheduled task on the Kanji Mac (Wednesdays 07:00 America/Los_Angeles). Check that the Mac is on and T3 Code is running, then look at the task's latest thread. To run it by hand: open the ice-mountn-website project in T3 on that Mac and run \`/blog-editorial --auto\`."
+            --body "No \`blog/editorial-*\` pull request was opened in the last two days. The weekly run is a T3 scheduled task on the Kanji Mac (Wednesdays 07:00 Mac time = 14:00 UTC). Check that the Mac is on and T3 Code is running, then look at the task's latest thread. To run it by hand: in T3 on that Mac, open the \"Ice Mount'n website\" project and use Run now on the \"Ice Mount'n blog — weekly editorial run\" scheduled task."
           exit 1

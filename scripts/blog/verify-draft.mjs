@@ -22,7 +22,13 @@
 // Ledger sidecar: <post>.claims.json next to the .md. Schema in
 // .claude/skills/blog-editorial/references/facts-and-citations.md.
 //
-// Usage: node scripts/blog/verify-draft.mjs <post.md> [--no-fetch] [--json]
+// Usage: node scripts/blog/verify-draft.mjs <post.md> [--no-fetch] [--json] [--unverified-ok]
+//
+// --unverified-ok (CI only): a source that will not load (bot wall, HTTP 4xx/5xx,
+// timeout) becomes a WARN instead of a FAIL. Some government sites block cloud
+// runners' IPs; iron rule 2 says that is UNVERIFIED, not false. A quote missing
+// from a page that DID load still fails. The weekly run on the Kanji Mac uses
+// the strict default.
 // Exit 0 = PASS, 1 = FAIL, 2 = usage/config error.
 
 import fs from 'node:fs'
@@ -112,6 +118,7 @@ async function main() {
   }
   const noFetch = args.includes('--no-fetch')
   const asJson = args.includes('--json')
+  const unverifiedOk = args.includes('--unverified-ok')
   const abs = path.resolve(file)
   const isDraft = abs.includes(`${path.sep}drafts${path.sep}`)
   const raw = fs.readFileSync(abs, 'utf8')
@@ -286,7 +293,7 @@ async function main() {
       for (const [url, rows] of byUrl) {
         const rec = await renderUrl(url)
         if (!rec.ok || (rec.status && rec.status >= 400)) {
-          for (const c of rows) fail(`ledger ${c.id}: could not render ${url} (${rec.error ?? `HTTP ${rec.status}`}) — cannot verify; do NOT treat as false, retry or find another primary source`)
+          for (const c of rows) (unverifiedOk ? warn : fail)(`ledger ${c.id}: could not render ${url} (${rec.error ?? `HTTP ${rec.status}`}) — cannot verify; do NOT treat as false, retry or find another primary source`)
           continue
         }
         if (rec.warning) warn(`${url}: ${rec.warning}`)

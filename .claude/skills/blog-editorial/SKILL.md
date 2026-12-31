@@ -88,6 +88,7 @@ Classify each live post: **top** / **under** (low traffic for its age) / **stale
 ## Phase 2 — Research + tripwire (15 min)
 
 1. **Tripwire first:** `node scripts/blog/check-sources.mjs --no-cache`. Any CHANGED source: re-read the page, update `facts-and-citations.md` + `verified-sources.json` (and `banned-claims.json` if a claim is now contradicted), and add a **"Source change detected"** section to the report listing every post that cites the old wording (`grep -l "<old phrase>" src/content/blog/*.md`). Auto mode does not edit live posts — it flags them. UNVERIFIED is not a change.
+   Then `node scripts/blog/recheck-published.mjs` — every live and scheduled post's ledger, from this Mac. This is the authoritative re-check: some government sites (leginfo, earthquakecountry.org) block GitHub's runner IPs, so the Monday GitHub re-check reports them only as unverified. Any 🚨 post goes in the report under "Source change detected".
 2. **Local demand:** WebSearch (and `exa-search.mjs` if keyed) for what LA residents ask before a TV install: renters/deposits, earthquakes, fireplaces, plaster/brick/concrete walls, Samsung Frame, hiding cables, soundbars, HOA/condo rules, specific cities. Note "People also ask"-style questions. Everything is a **candidate**, nothing is a fact yet.
 3. **Fresh primary sources:** new manufacturer support articles/manuals, LA County / LA City / CA agency pages, CPSC updates (a newer annual tip-over report supersedes the 2022 figures).
 
@@ -184,7 +185,7 @@ End the session with a short summary: PR link, each post's title and live date, 
 
 ## Scheduling
 
-Weekly run: **T3 scheduled task on the always-on Kanji Mac** (SDMM785), Wednesdays 07:00 America/Los_Angeles, project = this repo's checkout on that Mac, prompt `/blog-editorial --auto`. Tack Tools' own Monday run lives on the same Mac — different day on purpose.
+Weekly run: **T3 scheduled task on the always-on Kanji Mac** (SDMM785), Wednesdays 07:00 on that Mac's clock (America/Denver → 14:00 UTC, 06:00 in Los Angeles), T3 project "Ice Mount'n website" = `/Users/malik/Documents/ice-mountn-website`, task "Ice Mount'n blog — weekly editorial run" (Opus 5.6, high effort; prompt reads this file from origin/main and runs it in --auto mode). Tack Tools' own Monday run lives on the same Mac — different day on purpose.
 
 Independent safety nets on GitHub (they don't depend on the Mac):
 - `.github/workflows/blog-editorial-watchdog.yml` — Wednesdays 21:00 UTC: no `blog/editorial-*` PR in two days → opens an issue.

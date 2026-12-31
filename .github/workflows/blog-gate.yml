@@ -53,7 +53,9 @@ jobs:
           for p in $posts; do
             [ -f "$p" ] || continue
             echo "::group::$p"
-            node scripts/blog/verify-draft.mjs "$p" || status=1
+            # --unverified-ok: some .gov sites 403 GitHub runner IPs. That is UNVERIFIED,
+            # not false (iron rule 2); the strict gate runs on the Kanji Mac weekly run.
+            node scripts/blog/verify-draft.mjs "$p" --unverified-ok || status=1
             echo "::endgroup::"
           done
           exit $status
