@@ -18,7 +18,7 @@ services:                     # ≥1 slug from src/data/services.ts — drives l
 cities:                       # slugs from src/data/cities.ts; [] for an LA-wide post
   - pasadena
   - glendale
-image: "/images/gallery/tv-mounting-los-angeles-07.webp"   # our own job photo (preferred) — look at it first
+image: "/images/blog/example.webp"   # professional-looking 16:9 photo; stock is fine — look at it first
 imageAlt: "TV mounted above a stone fireplace in a Los Angeles living room"  # describe what is actually in the photo
 faq:                          # 4–6; questions people actually type; answers self-contained, sourced
   - question: "Is it safe to mount a TV above a fireplace?"
@@ -29,7 +29,7 @@ faq:                          # 4–6; questions people actually type; answers s
 ### Field rules
 - **title**: keyword first, place name if the post is local. No clickbait, no superlatives.
 - **services / cities**: only slugs that exist. City-specific posts must actually be about something true and specific to that city (sourced) — never swap a city name into generic copy. If nothing is city-specific, use `cities: []` and say "Los Angeles".
-- **image**: pick from `public/images/gallery/` and open the file to check it matches `imageAlt`. Unsplash (`https://images.unsplash.com/photo-…?w=1200&q=80`) only if no own photo fits. Avoid reusing another post's hero.
+- **image**: quality first — a sharp, well-lit landscape photo of a mounted TV. It does not have to be our own work (Malik, 2026-12-30). Use a gallery photo from `public/images/gallery/` only if it looks professional; otherwise a free-licence stock photo: download from Pexels, crop to 16:9, save as webp in `public/images/blog/`, and list its Pexels URL in the run report (Unsplash `https://images.unsplash.com/photo-…?w=1200&q=80` also passes the gate). Never present a stock photo as our job. Open the file to check it matches `imageAlt`, and avoid reusing another post's hero.
 - **faq**: no FAQ section in the body — the page renders it from frontmatter and emits FAQPage schema.
 
 ## Body structure
