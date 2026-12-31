@@ -1,25 +1,26 @@
 #!/usr/bin/env node
 // Post the weekly editorial run to the Ice Mount'n Slack workspace: one
-// "📖 Read" button per scheduled post (the Vercel preview of the PR, which
-// renders scheduled posts exactly as they will publish) and a "Review & merge"
-// button for the PR. Ported from Tack Tools Pro's notify-slack.mjs; there the
-// approve button triggered a promote workflow, here merging the PR is the
-// approval.
+// "📖 Read & approve" button per post. It opens a signed, single-post link to
+// /blog-review/<slug> on the live site, where Malik reads the post and taps
+// Approve; blog-publish.yml then publishes that post. No GitHub or Vercel login.
 //
-//   node scripts/blog/notify-slack.mjs <report.md> --pr <url|number> [--dry-run] [--wait-preview <seconds>]
+//   node scripts/blog/notify-slack.mjs <report.md> --pr <url|number|branch> [--dry-run]
 //
 // Token: BLOG_SLACK_BOT_TOKEN (env / .env.local / Doppler kanji-vault/prd
 // SLACK_BOT_TOKEN_ADMIN__ICE_MOUNTN). Channel: BLOG_SLACK_CHANNEL or
 // references/notify.json "slack_channel". The bot has chat:write.public, so it
 // can post in any public channel without being invited.
 //
-// The preview URL comes from the Vercel bot's comment on the PR; the script
-// waits for it (default 600 s) and falls back to PR-only buttons.
+// Links are signed with BLOG_REVIEW_SECRET (Doppler kanji-vault/prd
+// BLOG_REVIEW_SECRET__ICE_MOUNTN; the same value is in Vercel production) and
+// last 14 days. Re-run this script to send fresh ones. Without the secret the
+// message falls back to a pull request button. --dry-run redacts the links.
 
 import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { REPO_ROOT, secret } from './lib/env.mjs'
+import { reviewUrl } from './lib/review-token.mjs'
 
 const GREEN = '#2eb67d'
 const YELLOW = '#f2c744'
@@ -28,9 +29,8 @@ const RED = '#DC3545'
 const args = process.argv.slice(2)
 const flag = (name, dflt) => (args.includes(name) ? args[args.indexOf(name) + 1] : dflt)
 const dry = args.includes('--dry-run')
-const reportPath = args.find((a, i) => !a.startsWith('--') && !['--pr', '--wait-preview'].includes(args[i - 1]))
+const reportPath = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--pr')
 const prArg = flag('--pr')
-const waitSec = Number(flag('--wait-preview', 600))
 
 if (!reportPath || !fs.existsSync(reportPath)) {
   console.error('usage: notify-slack.mjs <docs/blog-editorial-runs/YYYY-MM-DD.md> --pr <url|number> [--dry-run]')
@@ -77,29 +77,14 @@ function prInfo(arg) {
   return json
 }
 
-async function previewBase(pr) {
-  const deadline = Date.now() + waitSec * 1000
-  for (;;) {
-    try {
-      const bodies = gh('api', `repos/{owner}/{repo}/issues/${pr.number}/comments`, '--jq', '.[].body')
-      const urls = bodies.match(/https:\/\/[a-z0-9-]+\.vercel\.app/g) || []
-      const branchUrl = urls.find((u) => u.includes('-git-')) || urls[0]
-      if (branchUrl) return branchUrl
-    } catch {
-      /* comment not there yet */
-    }
-    if (Date.now() > deadline) return null
-    await new Promise((r) => setTimeout(r, 20_000))
-  }
-}
-
 async function main() {
   const md = fs.readFileSync(reportPath, 'utf8')
   const title = (md.match(/^# (.+)$/m) || [, path.basename(reportPath)])[1]
   const skipped = /\(SKIPPED\)/i.test(title)
   const posts = postRows(md)
   const pr = prInfo(prArg)
-  const preview = pr && posts.length ? await previewBase(pr) : null
+  const key = pr && posts.length ? secret('BLOG_REVIEW_SECRET') : undefined
+  if (pr && posts.length && !key) console.error('No BLOG_REVIEW_SECRET (env, .env.local or Doppler): sending a pull request button instead of approve links')
 
   const sourceChange = section(md, 'Source change detected')
   const changed = sourceChange && !/^none\b/i.test(clean(sourceChange))
@@ -107,7 +92,7 @@ async function main() {
   const headline = skipped
     ? '⏭️ *Blog run skipped at preflight*'
     : posts.length
-      ? `📝 *Blog: ${posts.length} post${posts.length === 1 ? '' : 's'} ready for review — merge to publish*`
+      ? `📝 *Blog: ${posts.length} post${posts.length === 1 ? '' : 's'} ready for you to approve*`
       : '⚠️ *Blog run finished with no posts this week*'
 
   const blocks = []
@@ -122,10 +107,10 @@ async function main() {
       },
     })
     const buttons = []
-    for (const p of posts.filter((x) => x.slug).slice(0, 4)) {
-      if (preview) buttons.push({ type: 'button', text: { type: 'plain_text', text: clip(`📖 Read: ${p.title}`, 75) }, url: `${preview}/blog/${p.slug}` })
+    for (const p of posts.filter((x) => x.slug && x.pass).slice(0, 4)) {
+      if (key) buttons.push({ type: 'button', style: 'primary', text: { type: 'plain_text', text: clip(`📖 Read & approve: ${p.title}`, 75) }, url: reviewUrl({ slug: p.slug, ref: pr.headRefName }, key) })
     }
-    if (pr) buttons.push({ type: 'button', style: 'primary', text: { type: 'plain_text', text: '✅ Review & merge on GitHub' }, url: pr.url })
+    if (pr && !buttons.length) buttons.push({ type: 'button', text: { type: 'plain_text', text: 'Open the pull request' }, url: pr.url })
     if (buttons.length) blocks.push({ type: 'actions', elements: buttons })
   } else {
     const why = clip(clean(section(md, 'Blocked / deferred') || section(md, 'Why') || ''), 600)
@@ -140,8 +125,8 @@ async function main() {
   if (changed) blocks.push({ type: 'section', text: { type: 'mrkdwn', text: `🚨 *A source changed*\n${clip(clean(sourceChange), 500)}` } })
 
   const ctx = [
-    posts.length ? 'Merging the PR approves every post in it; each goes live at 00:00 UTC on its date (4pm the day before in LA). Close the PR to reject.' : null,
-    preview ? 'Read links open the Vercel preview (sign in to Vercel if asked).' : posts.length ? 'Preview link not ready yet: open the PR and use the Vercel preview there.' : null,
+    key ? 'Each button opens one post; the Approve button is at the bottom of the page. Skip a post and it stays unpublished. Links last 14 days.' : null,
+    posts.length ? 'An approved post goes live at 00:00 UTC on its date (4–5pm the day before in LA).' : null,
     `Report: ${path.relative(REPO_ROOT, path.resolve(reportPath))}`,
   ].filter(Boolean)
   blocks.push({ type: 'context', elements: [{ type: 'mrkdwn', text: ctx.join(' · ') }] })
@@ -150,7 +135,7 @@ async function main() {
   const payload = { channel, text: headline, attachments: [{ color, blocks }], unfurl_links: false, unfurl_media: false }
 
   if (dry) {
-    console.log(JSON.stringify(payload, null, 2))
+    console.log(JSON.stringify(payload, null, 2).replace(/(blog-review\/open\?t=)[^"]+/g, '$1<signed>')) // a printed link would be a working one
     return
   }
   if (!channel) {

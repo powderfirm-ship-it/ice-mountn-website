@@ -1,0 +1,80 @@
+name: Blog publish
+
+# Publishes ONE blog post Malik approved on https://www.icemountn.com/blog-review/<slug>.
+# Started by /api/blog-review/approve; the work is in scripts/blog/publish-approved.mjs:
+# copy that post from the weekly pull request's branch, re-run the fact gate,
+# commit to main, report to Slack #blog. The push to main triggers the Vercel
+# deploy and the post appears on its date.
+#
+# Only code from main runs here; the editorial branch supplies content only.
+#
+# Needs the Actions secret BLOG_SLACK_BOT_TOKEN (Doppler kanji-vault/prd
+# SLACK_BOT_TOKEN_ADMIN__ICE_MOUNTN).
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: Post slug
+        required: true
+      branch:
+        description: Editorial branch (blog/editorial-…)
+        required: true
+      sha:
+        description: The branch commit that was approved
+        required: true
+      dry_run:
+        description: Do everything except push and Slack
+        type: boolean
+        default: false
+
+# Per post, so a double tap queues behind the first and finds the work done.
+# Not one shared group: GitHub keeps a single waiting run per group and would
+# drop the second of three quick approvals. Different posts may run together;
+# the script starts again from the new main when its push loses the race.
+concurrency:
+  group: blog-publish-${{ inputs.slug }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Publish the approved post
+        id: publish
+        env:
+          SLUG: ${{ inputs.slug }}
+          BRANCH: ${{ inputs.branch }}
+          SHA: ${{ inputs.sha }}
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+          GH_TOKEN: ${{ github.token }}
+          BLOG_SLACK_BOT_TOKEN: ${{ secrets.BLOG_SLACK_BOT_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node scripts/blog/publish-approved.mjs "$SLUG" --branch "$BRANCH" --sha "$SHA" $DRY
+      - name: Tell Slack when the job broke before it could report
+        if: failure() && steps.publish.outputs.reported != 'true' && !inputs.dry_run
+        env:
+          SLUG: ${{ inputs.slug }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          BLOG_SLACK_BOT_TOKEN: ${{ secrets.BLOG_SLACK_BOT_TOKEN }}
+        run: |
+          channel=$(jq -r .slack_channel .claude/skills/blog-editorial/references/notify.json)
+          jq -n --arg c "$channel" --arg t "❌ *Approved, but not published:* $SLUG. The publish job broke before it finished: $RUN_URL" '{channel:$c,text:$t}' \
+            | curl -sS -H "Authorization: Bearer $BLOG_SLACK_BOT_TOKEN" -H 'Content-Type: application/json; charset=utf-8' -d @- https://slack.com/api/chat.postMessage | jq .ok

@@ -13,7 +13,7 @@
     },
     {
       "pattern": "(\\bwe(.re| are)\\b|\\bour (crew|team|techs?|technicians|installers|pros)\\b|Ice Mount.n (is|are|has|uses))[^.]{0,40}licen[cs]ed electricians?|\\blicen[cs]ed electricians? (on staff|on our team)",
-      "reason": "Electrical work claims need a C-10 licence attested by Malik (topic: electrical).",
+      "reason": "Electrical work claims need an attested:// ledger row (topic: electrical). The attested wording is that Ice Mount'n contracts licensed electricians, not that it employs them.",
       "allow_if_attested": "electrical"
     },
     {

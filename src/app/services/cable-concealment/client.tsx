@@ -104,8 +104,8 @@ export default function CableConcealmentClient() {
             </h1>
             <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
               Completely hide TV cables inside your wall for a clean, professional
-              look. Includes new outlet behind the TV and code‑compliant electrical
-              work. Our licensed technicians ensure all installations meet local building codes.
+              look. Includes new outlet behind the TV, with code‑compliant electrical
+              work done by licensed electricians we contract with.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6">
@@ -157,7 +157,7 @@ export default function CableConcealmentClient() {
             <div className="prose prose-lg mx-auto text-gray-700">
               <p className="mb-6">
                 Ice Mount'n specializes in professional in-wall cable concealment services throughout Los Angeles County. 
-                Our licensed electricians and technicians understand the unique challenges of working with different wall 
+                We contract licensed electricians for the electrical work, and our installers know the challenges of different wall 
                 types, from modern drywall construction to historic plaster walls found in older LA homes.
               </p>
               <p className="mb-6">
@@ -219,8 +219,8 @@ export default function CableConcealmentClient() {
                 Professional Electrical Work
               </h3>
               <p className="text-gray-600">
-                All electrical work follows local code by qualified technicians. New outlets installed behind
-                TVs with proper GFCI protection where required.
+                Electrical work is done to local code by licensed electricians we contract with. New outlets
+                installed behind TVs with proper GFCI protection where required.
               </p>
             </div>
           </div>
@@ -476,8 +476,8 @@ export default function CableConcealmentClient() {
                   How do you ensure code compliance for electrical work?
                 </AccordionTrigger>
                 <AccordionContent className="text-gray-600 pb-4 text-sm">
-                  All electrical installations follow local building codes with proper GFCI protection, in-wall rated materials,
-                  and qualified technicians. We obtain permits when required and ensure your installation meets safety standards.
+                  Licensed electricians we contract with do the electrical work, following local building codes with proper
+                  GFCI protection and in-wall rated materials. We obtain permits when required and ensure your installation meets safety standards.
                 </AccordionContent>
               </AccordionItem>
             </Accordion>

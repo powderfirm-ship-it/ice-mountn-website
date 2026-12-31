@@ -39,6 +39,7 @@ export function requireEnv(...keys) {
 // Doppler needs no file edits; values are never printed or written to disk.
 const DOPPLER_SECRETS = {
   BLOG_SLACK_BOT_TOKEN: { project: 'kanji-vault', config: 'prd', name: 'SLACK_BOT_TOKEN_ADMIN__ICE_MOUNTN' },
+  BLOG_REVIEW_SECRET: { project: 'kanji-vault', config: 'prd', name: 'BLOG_REVIEW_SECRET__ICE_MOUNTN' },
   CLARITY_API_TOKEN: { project: 'kanji-vault', config: 'prd', name: 'CLARITY_API_TOKEN__ICE_MOUNTN' },
 }
 

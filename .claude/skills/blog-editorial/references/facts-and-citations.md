@@ -71,7 +71,7 @@ Mirrors `banned-claims.json`; the JSON is what the verifier runs.
 
 | Banned claim | Why | Use instead |
 |---|---|---|
-| "We're licensed / licensed & insured / licensed electricians" (about us) | First-party claims with no confirmation on file. The site makes them; the blog may not until Malik attests (`attested-facts.json`). | Attest, or leave it out. General licensing talk is fine. |
+| "We're licensed / licensed & insured / licensed electricians" (about us) | First-party claims with no confirmation on file. The site makes them; the blog may not until Malik attests (`attested-facts.json`). | Attest, or leave it out. General licensing talk is fine. **Electrical is attested (2026-12-30): "We contract licensed electricians"** — say contract, never "our electricians"; licence and insurance are still unconfirmed. |
 | "Earthquake-proof", "seismic-rated/certified" | No mount is earthquake-proof; we hold no certification to cite. | "Secure the TV" — LA County and Earthquake Country Alliance wording. |
 | "100% damage-free", "no holes" (for a wall mount) | Mounting puts screws in the wall. | Describe the method and the patch-up. |
 | "Won't affect your deposit" | Depends on lease and landlord; DRE says many holes "could justify withholding the cost of repainting". | Quote § 1950.5 / DRE and tell readers to check their lease. |

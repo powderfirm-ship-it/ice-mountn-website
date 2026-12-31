@@ -30,7 +30,7 @@ All tokens live in Doppler `kanji-vault/prd`. Read them at run time (`doppler se
 | #invoices | C07F6QM2Q5Q | no | Invoices sent / paid | — |
 | #estimates | C07E8E41GTG | no | Estimates sent / approved / declined | — |
 | #expenses | C07E0G9UKL7 | no | Money out | — |
-| #blog | C0D1CCYAUSY | no | Weekly blog run: 📖 Read + Review & merge links, go-live notices, source checks | `scripts/blog/notify-slack.mjs` (Admin) |
+| #blog | C0D1CCYAUSY | no | Weekly blog run: 📖 Read & approve link per post, ✅/❌ publish result after approval, go-live notices, source checks | `scripts/blog/notify-slack.mjs` (weekly run), `scripts/blog/publish-approved.mjs` (GitHub Actions) — both Admin |
 | #alerts | C0D18GDKUP4 | yes | Page-me only: site down, webhook failures, blog source drift, missed weekly run | (to wire) |
 | #analytics | C0D13D3FRK7 | no | Weekly traffic digest, bookings by source, ads | (to wire) |
 | #marketing | C0D13D2UUN9 | no | Ads/SEO discussion, questions for Kanji | humans + Kanji |

@@ -12,9 +12,9 @@
 //   4. Re-run the fact gate on the NEW path. FAIL → move the pair back to
 //      drafts/ (date restored) and report it; nothing half-moved is left behind.
 //
-// This never merges or deploys anything. Publishing is Malik merging the PR;
+// This never merges or deploys anything. Publishing is Malik approving the post;
 // a merged post goes live at 00:00 UTC on its date (hourly ISR on /blog).
-// If the PR is merged after a post's date, the post goes live on merge.
+// publish-approved.mjs re-dates a post that is approved after its date.
 
 import fs from 'node:fs'
 import path from 'node:path'
