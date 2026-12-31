@@ -24,7 +24,7 @@ All tokens live in Doppler `kanji-vault/prd`. Read them at run time (`doppler se
 | Channel | ID | Private | What posts here | Poster |
 |---|---|---|---|---|
 | #general | C076FBJCJ3T | no | Announcements: weekly brief, milestones, "new blog post is live" | — |
-| #leads | C08UN3DHUSX | no | Every new lead, one message each; **footer = lead source** (Thumbtack, website booking, Yelp, phone…) | n8n "Thumbtack - Lead Intake" (inactive since 2026-03) |
+| #leads | C0D0TBM2BBR | no | Every new lead, one message each; **footer = lead source** (Thumbtack, website booking, Yelp, phone…) | n8n "Thumbtack - Lead Intake" (inactive; posts here by ID with a Thumbtack footer) — live sources still to wire |
 | #schedule | C08R13R87RU | no | Jobs booked / rescheduled / completed | — |
 | #income | C07EHDNSSLU | no | Money in | — |
 | #invoices | C07F6QM2Q5Q | no | Invoices sent / paid | — |
@@ -38,11 +38,11 @@ All tokens live in Doppler `kanji-vault/prd`. Read them at run time (`doppler se
 | #support | C0D16NR783G | yes | Customer emails/messages needing a reply | (to wire) |
 | #social | C0D23370AFJ | no | IG/FB drafts for approval | (to wire) |
 
-Archived 2026-12-30: #taskrabbit, #random.
+Archived 2026-12-30: #taskrabbit, #random, #thumbtack (C08UN3DHUSX — the prototype lead feed from the Tack Tools Pro build; its last post was 2026-03-12).
 
 ## Rules
 
-1. **Post by channel ID, never by name** — names change (#thumbtack → #leads did).
+1. **Post by channel ID, never by name** — names and channels change (#thumbtack was retired for #leads).
 2. **Lead messages end with a context-block footer naming the source**: `Lead source: *Thumbtack*` / `*Website booking*` / `*Yelp*` / `*Phone*`, plus the system that posted it.
 3. **Invite Malik (`U075W2QANNA`) to every channel you create**, and invite the posting bot to private channels (public ones work through `chat:write.public`).
 4. New feed → pick the channel from the registry; if none fits, propose one to Malik before creating it, then add it here.
