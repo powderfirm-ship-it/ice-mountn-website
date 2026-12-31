@@ -36,7 +36,8 @@ Produces 2 (max 3) factually verified, locally targeted posts per week that Mali
 | `verify-draft.mjs <post.md>` | The gate. Exit 0 = PASS. `--no-fetch` for structure-only iteration, `--json`. |
 | `schedule-drafts.mjs <slug…>` | Moves gate-passing drafts into `src/content/blog/`, dated the next open Tue/Thu ≥ 5 days out, re-runs the gate on the new path; failures go back to `drafts/`. |
 | `recheck-published.mjs` | Re-verifies every live/scheduled post's ledger (also runs weekly on GitHub). |
-| `site-stats.mjs` | Blog sessions by URL + referrers from Clarity (`CLARITY_API_TOKEN`; exits 3 without it). |
+| `site-stats.mjs` | Site sessions, blog page visits and referrers from Clarity — one API call (cap 10/day). Token from env, `.env.local` or Doppler (`kanji-vault/prd` `CLARITY_API_TOKEN__ICE_MOUNTN`); exits 3 without one. |
+| `notify-slack.mjs <report> --pr <n>` | Posts the run to the Ice Mount'n Slack: 📖 Read button per post (Vercel preview) + Review & merge button. Bot token from Doppler (`SLACK_BOT_TOKEN_ADMIN__ICE_MOUNTN`), channel from `references/notify.json`. `--dry-run` prints the payload. |
 | `exa-search.mjs "q" [--days N] [--domains a,b]` | Dated, domain-filtered discovery (`EXA_API_KEY`; exits 3 without it — use WebSearch). |
 
 Also: WebSearch (discovery + SERP proxy), `gh` (pull requests), the `Agent` tool (Sonnet drafting).
@@ -168,12 +169,15 @@ git status --short     # must contain no .env*, no CSV/XLSX, nothing outside tho
 git commit -m "content(blog): editorial run $RUN — N posts scheduled"
 git push -u origin "blog/editorial-$RUN"
 gh pr create --base main --head "blog/editorial-$RUN" --title "Blog: N posts for the week of <Tue date>" --body-file docs/blog-editorial-runs/$RUN.md
+node scripts/blog/notify-slack.mjs docs/blog-editorial-runs/$RUN.md --pr "blog/editorial-$RUN"   # waits up to 10 min for the Vercel preview
 cd - && git worktree remove "$WT"
 ```
 
 Add to the top of the PR body (edit the file before `gh pr create`, or `gh pr edit` after): "**How to review:** open the Vercel preview on this PR and go to `/blog/<slug>` — previews show scheduled posts early, production does not. **Merge = approve**: each post goes live at 00:00 UTC on its date (that's 4–5pm the evening before in Los Angeles). Close the PR to reject; comment to request edits." The `Blog fact gate` check re-runs the gate on GitHub.
 
-End the session with a short summary: PR link, each post's title and live date, anything blocked, anything waiting on Malik's confirmation.
+Run `notify-slack.mjs` in every outcome — posts, zero posts, or SKIPPED (pass the report; `--pr` whenever a PR exists). If it fails (token or channel), say so in the summary; never skip the PR because Slack failed.
+
+End the session with a short summary: PR link, Slack post (channel + ok/failed), each post's title and live date, anything blocked, anything waiting on Malik's confirmation.
 
 ---
 
